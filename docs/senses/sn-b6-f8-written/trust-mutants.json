@@ -921,5 +921,5 @@
  },
  "definitions": [],
  "mutants": [],
- "where": "build-host-3"
+ "where": "cloud-vm-3"
 }
