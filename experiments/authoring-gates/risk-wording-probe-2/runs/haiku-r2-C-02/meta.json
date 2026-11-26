@@ -8,7 +8,7 @@
   "tmpdir": "/tmp/riskprobe-sbn6m5ke",
   "tmpdir_leftovers": [],
   "transport_errors": [],
-  "account": "<account-config-dir>",
+  "account": "<home>/<accounts-dir>/claude-worker-account-3",
   "argv": [
     "<home>/.local/bin/claude",
     "-p",
