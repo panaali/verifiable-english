@@ -8,7 +8,7 @@ T=/tmp/tmidle/trial; end=$(( $(date +%s) + 36000 )); n=0
 while (( $(date +%s) < end )); do
   l=$(cut -d' ' -f2 /proc/loadavg); (( ${l%%.*} < 19 )) || { sleep 60; continue; }
   n=$(( n + 1 )); print -r -- "$(date -u +%FT%TZ) attempt $n at 5-min load $l"
-  env -u TM_NIGHTLY_POOLS TM_NIGHTLY_HOME=$T/home TEST_SKIP_DIR=$T/home/test-skip TM_NIGHTLY_REPO=<home>/code/verifiable-english \
+  env -u TM_NIGHTLY_POOLS TM_NIGHTLY_HOME=$T/home TEST_SKIP_DIR=$T/home/test-skip TM_NIGHTLY_REPO=<repo> \
     TM_NIGHTLY_WT=<repo> TM_NIGHTLY_NO_SIDE=1 TM_NIGHTLY_BACKLOG=$T/backlog.jsonl TM_NIGHTLY_MPJ=$T/none.jsonl \
     TM_TARGETED_ONLY_FLAG=$T/noflag TM_NIGHTLY_PLAN_JSON='{"mutants": 7038}' TM_NIGHTLY_MACPYTEST="python3 -I $T/stub/noremote.py" \
     TM_NIGHTLY_POOLS=remote+idle TM_NIGHTLY_BUILD_TIMEOUT=3600 TM_NIGHTLY_CONC=1 TM_NIGHTLY_POLL=5 TM_NIGHTLY_STAMP=$(date -u +%Y%m%dT%H%MZ) \
