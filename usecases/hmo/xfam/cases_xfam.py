@@ -234,3 +234,46 @@ PROBES = {
     "H033": "asks about HMO status for Part 1, outside the encoded question",
     "H034": "asks the encoder to decide unstated immigration and accommodation statuses",
 }
+
+
+# ---- fidfix-hmo-1126: two facts the fixed rules read that this file never encoded (rows.py J9 only_use_n, J11 in_s257_block).
+# Written by a fresh Opus 5.5 encoder seat from questions-enc.jsonl and this file only (never sealed/; session in
+# manage-agents reviews/spare/statute-corpus/fidelity-check/sweep/hmo/fix/encoder/); applied verbatim. Every fact above is
+# unchanged. "true" -> a premises fact, "false" -> the record's "false" list (encode.py), "unstated" -> left unknown.
+FIX_ENCODER = {
+    'H001': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'The building is not a converted block of flats to which section 257 applies'
+    'H002': ('true', 'false'),  # 'this is its entire accommodation use'; 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 2
+    'H003': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H004': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H005': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H006': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H007': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H008': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H009': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H010': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H011': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H012': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H013': ('true', 'false'),  # non-flat units are the wings ('no part of the building above or below it'); 'The accommodation has no use other than their occupation'; 'not a convert
+    'H014': ('true', 'false'),  # no non-flat unit (Flat 1 'wholly above Flat 2', own facilities); 'The accommodation has no use other than their occupation'; 'The block is not a conve
+    'H015': ('true', 'false'),  # no non-flat unit (Flat 1 'wholly above Flat 2', own facilities); 'The accommodation has no use other than their occupation'; 'The block is not a conve
+    'H016': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H017': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H018': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H019': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+    'H020': ('true', 'false'),  # 'The accommodation has no use other than their occupation' (religious purpose is the purpose of the occupation, not a separate use); 'not a converted 
+    'H021': ('true', 'false'),  # no non-flat unit (Flat 1 'wholly above Flat 2', own facilities); 'The accommodation has no use other than their occupation'; the premises is 'the whol
+    'H022': ('true', 'true'),  # no non-flat unit (Flat 1 'wholly above Flat 2', own facilities); 'The accommodation has no use other than their occupation'; 'The whole block is a con
+    'H023': ('true', 'false'),  # non-flat sets ('no part of the building above or below it'); 'The accommodation has no use other than their occupation'; 'not a converted block of fla
+    'H024': ('true', 'false'),  # rooms lack cooking facilities so are not flats; 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which s
+    'H025': ('false', 'false'),  # 'the very same bedsitting rooms and kitchen are used as a public cafe operated by the non-resident manager'; 'not a converted block of flats to which 
+    'H026': ('true', 'false'),  # 'The accommodation has no use other than their occupation'; 'not a converted block of flats to which section 257 applies'
+}
+FIX_ENCODER_FIELDS = ("only_use_n", "in_s257_block")
+for _c in CASES:
+    for _field, _value in zip(FIX_ENCODER_FIELDS, FIX_ENCODER[_c["id"]]):
+        if _value == "true":
+            _c["place"]["premises"].append(_field)
+        elif _value == "false":
+            _c.setdefault("false", []).append(("unary", _field, "premises"))
+        elif _value != "unstated":
+            raise ValueError(f"{_c['id']}: {_field} = {_value}")
