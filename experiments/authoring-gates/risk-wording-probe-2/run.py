@@ -19,9 +19,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# the directory of per-account configuration directories (set by the operator; no private default)
+ACCOUNTS_DIR = os.path.expanduser(os.environ.get("VE_ACCOUNTS_DIR") or "~/accounts")
 CLAUDE = "<home>/.local/bin/claude"
 PICKER = "<ops-repo>/pick-claude-account.sh"
-CODEX_HOME = "<account-config-dir>"
+CODEX_HOME = os.path.join(ACCOUNTS_DIR, "codex")
 MAX_ATTEMPTS = 3
 
 
