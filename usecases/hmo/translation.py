@@ -192,6 +192,10 @@ def _swap(n, f):
     return apply
 
 
+def _set(n, formula):
+    return _swap(n, lambda _f: formula)
+
+
 def _replace(old, new):
     def walk(f):
         if f == old:
@@ -231,4 +235,19 @@ MUTANTS = {
            _swap(3, _replace(R.Not(R.And(R.U("purpose_built", R.P), R.U("block3", R.P))), R.U("is_part", R.P)))),
     "M5": ("s.254(2)(f) dropped: the standard test needs no shared or lacking amenity",
            _swap(13, _replace(R.Or(R.U("shared_between", R.P), R.U("lacks", R.P)), R.U("only_use", R.P)))),
+    "M6": ("rule 10: rent_one counts rent_payable only",
+           _swap(10, _rename("consid", "rent_payable"))),
+    "M7": ("rule 19: rent_one_n counts rent_payable only",
+           _swap(19, _rename("consid", "rent_payable"))),
+    "M8": ("rule 20: only_use of the premises in place of only_use_n",
+           _swap(20, _rename("only_use_n", "only_use"))),
+    "M9": ("rule 36: works_for and supplied_by of the same b",
+           _set(36, R.P2(lambda a, b: R.Iff(R.B("dom_worker", a, b), R.And(
+               R.Not(R.Eq(a, b)), R.B("works_for", a, b), R.U("excl_dom", a), R.B("supplied_by", a, b),
+               R.Not(R.U("rent_payable", a))))))),
+    "M10": ("rule 53: with_family without cohab",
+            _set(53, R.P2(lambda x, a: R.Iff(R.B("with_family", x, a),
+                                             R.Or(R.Eq(x, a), R.And(R.U("occ", x), R.B("family", x, a))))))),
+    "M11": ("rule 50: sch14_5 without the in_s257_block guard",
+            _set(50, R.Iff(R.U("sch14_5", R.P), R.And(R.U("religious", R.P), R.Not(R.U("s257", R.P)))))),
 }

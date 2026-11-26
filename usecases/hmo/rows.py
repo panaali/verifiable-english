@@ -36,6 +36,20 @@ READINGS chosen by the translator (each is listed in RESULT.md as translator jud
     the single-household relation among the occupiers is not transitive (regs 3-4 pair people; s.258(3)(c) links through a
     couple). Then VE derives no household answer (not_single, its s.254(4) twin and Sch. 14 para 6 stay open: refused).
     The change can only turn an answer into a refusal.
+ J8 s.254(2)(e), (4)(f) "rents are payable or other consideration is to be provided": work done by a person whose living
+    accommodation is supplied as part of the consideration for that work is other consideration for the person's
+    occupation (reg. 3(2)(c) itself names "carrying out the work" as such consideration). rent_payable keeps J5's meaning
+    (no work counted); consid adds that work.
+ J9 s.254(4)(e) "their occupation of the living accommodation constitutes the only use of that accommodation": the living
+    accommodation of (4)(b), the units that are not self-contained flats (as J4 reads (c), (d), (f)): only_use_n. It is
+    a stated fact; when not stated it follows only from only_use of the whole premises, else it is unknown (refused).
+ J10 reg. 3(1)(b) "any member of person B's family living with him" and reg. 3(4) "any member of person A's family
+    occupying the living accommodation with him": living in the same unit of living accommodation as that person (cohab).
+    Reg. 3(2)(a), (b): the work may be for, and the accommodation supplied by, person B or such a member of B's family,
+    each limb on its own.
+ J11 Sch. 14 para 5(2) "does not apply in the case of a converted block of flats to which section 257 applies": for a flat
+    in such a block (in_s257_block) the text does not settle whether para 5 applies to the flat (para 6(2) adds "except
+    for the purpose of determining the status of any flat in the block"; para 5(2) does not): no para 5 answer is derived.
 """
 from __future__ import annotations
 
@@ -55,9 +69,13 @@ PLACE1 = {
     "in_block": "is a self-standing flat of the block in which the premises (a flat) is situated, the premises included",
     "is_part": "is a part of a building (the premises asked about is not a whole building)",
     "only_use": "the occupation of its living accommodation by its occupiers is the only use of that accommodation",
+    "only_use_n": "the occupation of the living accommodation of its units that are not self-contained flats, by their "
+                  "occupiers, is the only use of that accommodation (s.254(4)(e), J9)",
     "purpose_built": "is a purpose-built flat",
     "decl": "an HMO declaration is in force in respect of it under section 255",
     "s257": "is a converted block of flats to which section 257 applies",
+    "in_s257_block": "is a flat in a converted block of flats to which section 257 applies (the block, not this place, is "
+                     "the s.257 block)",
     "vol_org": "is managed by a voluntary organisation",
     "abuse_refuge_use": "is used wholly or mainly for the temporary accommodation of persons who have left their homes as a "
                         "result of physical violence, mental abuse or threats of them from persons who are or were their "
@@ -180,6 +198,8 @@ DERIVED_PERSON1 = {
                   "but the first and third do not (J7)",
     "intrans_n_at": "the same, among occupiers of non-flat units (J7)",
     "shares_across": "occupies and shares a basic amenity with an occupier of another household (J3)",
+    "consid": "rent is payable or other consideration is to be provided in respect of the person's occupation, work done "
+              "for accommodation supplied as part of the consideration for it included (s.254(2)(e), (4)(f), J8)",
 }
 DERIVED_PERSON2 = {
     "couple": "the two are a couple (s.258(4)(a))",
@@ -192,7 +212,8 @@ DERIVED_PERSON2 = {
     "reg3_hh": "the two are regarded as one household under reg. 3(1), (4)",
     "reg4_hh": "the two are regarded as one household under reg. 4(1) or (2)",
     "same_hh": "the two form a single household (s.258(2))",
-    "with_family": "the first is the second, or an occupier who is a member of the second's family",
+    "with_family": "the first is the second, or an occupier who is a member of the second's family living with the second",
+    "cohab": "the two live in the same unit of living accommodation of the premises (J10)",
 }
 
 
@@ -321,7 +342,12 @@ T = {
                                                                      ["binary", "shares", V(1), V(0)])))))),
          "J3, a step of rule 12: p shares a basic amenity with an occupier of another household", [3]),
     9: ("RULE", Iff(U("residence_all", P), P1(lambda p: Implies(U("occ", p), U("residence_ok", p)))), "s.254(2)(c)", [3]),
-    10: ("RULE", Iff(U("rent_one", P), Ex("person", And(U("occ", V(0)), U("rent_payable", V(0))))), "s.254(2)(e)", [3]),
+    10: ("RULE", Iff(U("rent_one", P), Ex("person", And(U("occ", V(0)), U("consid", V(0))))), "s.254(2)(e), J8", [3]),
+    59: ("RULE", P1(lambda p: Iff(U("consid", p), Or(U("rent_payable", p),
+                                                     And(Ex("person", B("supplied_by", shift(p), V(0))),
+                                                         Ex("person", B("works_for", shift(p), V(0))))))),
+         "s.254(2)(e), (4)(f) 'rents are payable or other consideration is to be provided', J8: rent or consideration "
+         "(rent_payable), or work for which the person's accommodation is supplied", [3, 5]),
     11: ("RULE", Iff(U("lacks", P), some_basic(lambda a: Not(["binary", "has_amenity", c(P), a]))), "s.254(2)(f) second limb, J3", [3]),
     12: ("RULE", Iff(U("shared_between", P), Ex("person", U("shares_across", V(0)))), "s.254(2)(f) first limb, J3", [3]),
     13: ("RULE", Iff(U("standard", P), And(U("units_non_scf", P), U("not_single", P), U("residence_all", P),
@@ -337,10 +363,13 @@ T = {
     16: ("RULE", Iff(U("some_non_scf", P), Ex("place", And(U("within", V(0)), Not(U("scf", V(0)))))), "s.254(4)(b)", [5]),
     17: ("RULE", Implies(Not(U("intrans_n", P)), Iff(U("not_single_n", P), not_single("occ_n"))), "s.254(4)(c), J1, J4, J7", [5]),
     18: ("RULE", Iff(U("residence_all_n", P), P1(lambda p: Implies(U("occ_n", p), U("residence_ok", p)))), "s.254(4)(d)", [5]),
-    19: ("RULE", Iff(U("rent_one_n", P), Ex("person", And(U("occ_n", V(0)), U("rent_payable", V(0))))), "s.254(4)(f)", [5]),
+    19: ("RULE", Iff(U("rent_one_n", P), Ex("person", And(U("occ_n", V(0)), U("consid", V(0))))), "s.254(4)(f), J8", [5]),
     20: ("RULE", Iff(U("converted_test", P), And(U("converted", P), U("some_non_scf", P), U("not_single_n", P),
-                                                U("residence_all_n", P), U("only_use", P), U("rent_one_n", P))),
-         "s.254(4)(a)-(f); (e) only use: the premises' fact", [5]),
+                                                U("residence_all_n", P), U("only_use_n", P), U("rent_one_n", P))),
+         "s.254(4)(a)-(f); (e) only use of the living accommodation of (4)(b) (J9)", [5]),
+    60: ("RULE", Implies(U("only_use", P), U("only_use_n", P)),
+         "J9: when occupation is the only use of all the premises' living accommodation, it is the only use of its "
+         "non-flat units' accommodation; otherwise only_use_n is a stated fact or unknown", [5]),
     # ---- s.254(8) (units 7, 8, 10) ----
     21: ("RULE", And(U("basic_amenity", "toilet"), U("basic_amenity", "washing"), U("basic_amenity", "cooking"),
                      Not(U("basic_amenity", "other_facility"))), "basic amenities: (a)-(c), a closed list", [7]),
@@ -392,15 +421,23 @@ T = {
     # ---- SI 2006/373 reg. 3 (units 16-19) ----
     35: ("RULE", P1(lambda p: Iff(U("excl_dom", p), Or(U("excl_domestic", p), U("listed_work", p)))),
          "reg. 3(2)(a) with (3), J6", [17, 18]),
-    36: ("RULE", P2(lambda a, b: Iff(B("dom_worker", a, b), And(Not(Eq(a, b)), B("works_for", a, b), U("excl_dom", a),
-                                                               B("supplied_by", a, b), Not(U("rent_payable", a))))),
-         "reg. 3(2)(a)-(c), J5 (work for a member of B's family: B is that member, whose family joins by rule 37)", [17]),
+    36: ("RULE", P2(lambda a, b: Iff(B("dom_worker", a, b), And(
+        Not(Eq(a, b)), U("excl_dom", a), Not(U("rent_payable", a)),
+        Ex("person", And(B("works_for", shift(a), V(0)), B("with_family", V(0), shift(b)))),
+        Ex("person", And(B("supplied_by", shift(a), V(0)), B("with_family", V(0), shift(b))))))),
+         "reg. 3(2)(a)-(c), J5, J10: A works for B or a member of B's family living with B, and A's accommodation is "
+         "supplied by B or such a member (each limb on its own)", [17]),
     37: ("RULE", P2(lambda x, y: Iff(B("reg3_hh", x, y), Ex("person", Ex("person", And(
         B("dom_worker", V(1), V(0)), U("occ", V(1)), U("occ", V(0)),
         B("with_family", shift(x, 2), V(1)), B("with_family", shift(y, 2), V(0))))))),
          "reg. 3(1) and (4): A with his occupying family, B with his family living with him", [16, 19]),
-    53: ("RULE", P2(lambda x, a: Iff(B("with_family", x, a), Or(Eq(x, a), And(U("occ", x), B("family", x, a))))),
-         "reg. 3(1)(b), (4): a person, or an occupier of the same family (a step of rule 37)", [16, 19]),
+    53: ("RULE", P2(lambda x, a: Iff(B("with_family", x, a), Or(Eq(x, a), And(U("occ", x), B("family", x, a),
+                                                                            B("cohab", x, a))))),
+         "reg. 3(1)(b) 'living with him', (4) 'occupying the living accommodation with him', J10: a person, or an "
+         "occupier of the same family who lives in the same unit (a step of rules 36, 37)", [16, 19]),
+    61: ("RULE", P2(lambda p, q: Iff(B("cohab", p, q), Ex("place", And(U("within", V(0)), ["binary", "lives_in", shift(p), V(0)],
+                                                                     ["binary", "lives_in", shift(q), V(0)])))),
+         "J10: the two live in the same unit of living accommodation of the premises", [16, 19]),
     # ---- reg. 4 (units 20-22) ----
     38: ("RULE", P2(lambda p, q: Iff(B("reg4_hh", p, q), Or(And(B("receives_care", p, q), U("apc", q), U("le3_users", q)),
                                                            B("fostered_with", p, q)))),
@@ -432,7 +469,9 @@ T = {
                                           Not(Ex("person", U("occ_ast", V(0)))))),
          "para 2B(1)-(3); the tenancy kinds of (4) are stated facts", [30, 31, 32]),
     49: ("NAME", None, "para 2B(4): assured / protected / secure tenancy by reference to other Acts: stated facts", [33, 34]),
-    50: ("RULE", Iff(U("sch14_5", P), And(U("religious", P), Not(U("s257", P)))), "para 5(1), (2); 'principally' stated", [35, 36]),
+    50: ("RULE", Implies(Or(Not(U("religious", P)), U("s257", P), Not(U("in_s257_block", P))),
+                         Iff(U("sch14_5", P), And(U("religious", P), Not(U("s257", P))))),
+         "para 5(1), (2); 'principally' stated; J11: for a flat in a s.257 block no para 5 answer", [35, 36]),
     51: ("RULE", Iff(U("sch14_7", P), And(AtLeast(2, "person", U("occ", V(0))), Not(AtLeast(3, "person", U("occ", V(0)))),
                                          U("not_single", P))), "para 7 (not a unit of units.jsonl), J1", []),
     52: ("RULE", Iff(U("sch14", P), Or(U("sch14_2", P), U("sch14_2a", P), U("sch14_2b", P), U("sch14_5", P),

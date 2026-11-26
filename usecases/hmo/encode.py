@@ -2,12 +2,18 @@
 
 Closed facts: every base predicate gets a literal (true or false) for every tuple of the case's names (people in order ->
 person1.., places, the four amenities), except the tuples the record lists as unknown (C2, C8), so VE can prove negatives
-and refuses what turns on an unknown."""
+and refuses what turns on an unknown.
+
+OPEN UNLESS STATED (rows.py J9): only_use_n of the premises is true when the record lists it among the premises' facts,
+false when the record lists ("unary", "only_use_n", "premises") under "false", and otherwise left out (unknown): rows.py rule
+60 then derives it from only_use of the whole premises, or leaves it open."""
 from __future__ import annotations
 
 import itertools
 
 import rows as R
+
+OPEN_UNLESS_STATED = {("unary", "only_use_n", R.P)}
 
 
 def names(case):
@@ -44,7 +50,11 @@ def facts(case):
     for person, ams in case.get("shares", {}).items():
         for a in ams:
             true.add(("binary", "shares", pm[person], a))
-    unknown = set()
+    false = {tuple(x) for x in case.get("false", [])}
+    for f in false:
+        if f in true:
+            raise ValueError(f"{case['id']}: stated both true and false: {f}")
+    unknown = {a for a in OPEN_UNLESS_STATED if a not in true and a not in false}
     for u in case.get("unknown", []):
         kind, pr, *args = u
         if kind in ("unary", "binary") and pr in R.PLACE1 | R.PERSON1 | R.PERSON2 | R.PLACE_AMENITY | R.PERSON_PLACE | R.PERSON_AMENITY:
