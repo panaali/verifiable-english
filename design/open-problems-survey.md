@@ -2,7 +2,7 @@
 
 Survey date 2026-09-21. Scope: difficulties, failure modes and open problems that researchers in scalable
 oversight, debate, AI control, reward modelling and agent oversight name themselves, 2022–2026, weighted to
-2025–2026. Builds on `<home>/code/ve-integration/design/phase-t-literature.md` (RL/reward-hacking layer, not
+2025–2026. Builds on `<repo>/design/phase-t-literature.md` (RL/reward-hacking layer, not
 repeated here) and does not duplicate the separate deep reading of Irving-group papers (arXiv 2506.13609,
 2602.08630, 2505.03989), which are cited only where a claim depends on them.
 

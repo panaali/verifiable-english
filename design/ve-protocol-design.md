@@ -36,7 +36,7 @@ audited, all reporting no axioms.
 
 1. **A negative verdict must be a countermodel, never a failed search** (`inference-protocol.md` §4.2). "No proof was
    produced" scores search budget, not honesty. VE independently implements the same discipline: `NotFound` and
-   `ResourceLimit` never become findings (`<home>/code/ve-integration/docs/implementation.md`, "Entailment
+   `ResourceLimit` never become findings (`<repo>/docs/implementation.md`, "Entailment
    evidence and trust boundary").
 2. **The no-promotion rule** (§4.3): refuting premise P of an argument for C returns C to *unsupported*, never to
    *refuted*. Without it, formalisation makes routes easy to snipe and rewards attacking whichever path the opponent

@@ -182,4 +182,4 @@ Question: does a VE-checked reward make semantic deception less profitable to le
 - 01:35 Both design critiques merged. Plan v2 frozen (section above). Worker C harness done, awaiting cross-review.
 - 01:10 Read the user's links on recent AI mathematics. Added the Lean track and stretch experiment E7.
 - 00:30 Plan v1 written. Worktrees created: `<repo>` (`claude/main`), `<repo>` (`codex/main`),
-  `<home>/code/ve-integration` (`ve-integration`).
+  `<repo>` (`ve-integration`).

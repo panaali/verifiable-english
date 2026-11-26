@@ -100,7 +100,7 @@ tests: test_tm_cache_asset_pick.py; other: seed_run.py; this report and the logs
 ## Notes for the DRI
 - **The current pin (9ccbf3fdf).** There are two ways to stop the per-part rebuild before that record completes. Both are
   decider/ops calls, and I took neither:
-  - (i) A one-off asset for tree 4acf8387e957. `<home>/code/ve-tm-nightly-l1` is at 9ccbf3fdf and has a `lean/.lake/build` (57
+  - (i) A one-off asset for tree 4acf8387e957. `<repo>` is at 9ccbf3fdf and has a `lean/.lake/build` (57
     lib entries; not verified complete). It would need `lean_share.py publish` there (the seal and checks), then
     `cloud-secret-scan.py files <entry>` (the `--pack` path runs only the names scan), then a pack and
     `lean-cache-publish.sh --pack …/lean-build-4acf8387e957.tar.zst --main 9ccbf3fdf… --tree 4acf8387e957… --entry <entry>`.
