@@ -36,7 +36,7 @@ a row of test-skip/forward-kills.jsonl (`{"record", "head", "sha256"}`) names a 
 (file, definition, operator, before, after; never the id) as KILLED, and every one of these holds:
 - the record file's sha256 is the ledger's, and the record's own `head` is the ledger's head H2 (a full 40-hex sha);
 - H2 != H, H is an ancestor of H2, and H2 is an ancestor of `main` (git merge-base --is-ancestor in the classify worktree,
-  a worktree of <home>/code/verifiable-english: the merge train's main);
+  a worktree of <repo>: the merge train's main);
 - every row of that text in the H2 record is KILLED (a text it also holds with another status resolves nothing), and the
   text is on exactly one row of the nightly record at H (two rows: which line H2 killed is not known, so nothing).
 The survivor's nightly-survivors.jsonl row gets `forward_kill` {record, head, sha256, cite} and why_not_escape
@@ -74,7 +74,7 @@ named in reviews/dri-decisions-20261116-tmlk.md item 1; not this item's).
 
 ### Replay on the real record (scratch, no side effects)
 
-`git clone --shared` of <home>/code/verifiable-english at /tmp/tmfk/ve, detached at 9ccbf3fdf, `main` = d2573fc9a0; TEST_SKIP_DIR
+`git clone --shared` of <repo> at /tmp/tmfk/ve, detached at 9ccbf3fdf, `main` = d2573fc9a0; TEST_SKIP_DIR
 a copy of forward-kills.jsonl, tm-esc.jsonl, t1-on, t1.jsonl; TM_NIGHTLY_NO_SIDE=1; classify of
 test-skip/nightly/20261116T1607Z.json. Staged: forward_killed 5 (M798, M2490, M2762, M4698, M4970, each cited
 "forward-kill: <ops-repo>/test-skip/forward-kills/20261117T1208Z-sc7-rejudge.json @ d2573fc9a09365634c4f8aecc7d22130eb00b6c7"),

@@ -50,7 +50,7 @@ three tests above re-check each finding without the source text, which the repos
 ## Exposure (exposure.py, before and after)
 
 Command: `python3 -I <ops-repo>/reviews/facts-cases-diag/exposure.py anthropic-rsp <sha>`. A sha is passed because
-the main checkout at <home>/code/verifiable-english has no HEAD commit, so the literal argument `HEAD` gives "VE files unreadable".
+the main checkout at <repo> has no HEAD commit, so the literal argument `HEAD` gives "VE files unreadable".
 Verbatim outputs are saved beside this file: `exposure-before.txt` (main a84c072d76) and `exposure-after.txt` (b5c3625cba).
 Counter sha256 1c7cc4f7 both times. The rows are listed by unit, record unit and kind; the detail column is in the files.
 
