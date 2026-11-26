@@ -21,6 +21,11 @@ R012-2, R014-2, R015-2) entered chg only. They now enter "mail" from a fresh Opu
 questions-enc.jsonl, units.jsonl, predicates.txt and its prompt (u11-enc/: enc.jsonl, prompt.txt, README.md; no seat saw
 sealed/, questions.jsonl or any answer). Its value per (case, place) agrees with the place facts below for every stay case
 (asserted where used: R012 Spain false, R014 Spain false, R015 Spain true).
+AFTER THE FIDELITY FIX OF ROW statute-latent-tour-gitlab-relocation-U11-days (branch fidfix-tour-gitlab-relocation-u11days-1126;
+translation R20: comp's NO also requires every stay in the place to lie strictly inside the year or to be stated not to run
+on across 31 December, fact "xyr"): the comp sub-cases enter xyr per stay from a fresh Opus 5.5 encoder seat that saw only
+questions-enc.jsonl, units.jsonl and its prompt (u11days-enc/: enc.jsonl, prompt.txt, README.md; no seat saw sealed/,
+questions.jsonl or any answer). A null value enters no fact (R012 and R014 Spain: null; R015 Spain: false).
 PROBES: out-of-scope cases (scope "out": every answer UNSUPPORTED). UNSUPPORTED: none.
 """
 from __future__ import annotations
@@ -51,6 +56,13 @@ _mail = (HERE / "u11-enc" / "enc.jsonl").read_bytes()
 if hashlib.sha256(_mail).hexdigest() != MAIL_ENC_SHA256:
     raise SystemExit("u11-enc/enc.jsonl differs from the fresh encoder's output")
 MAIL_ENC = {(r["id"], r["place"]): r["mail"] for r in map(json.loads, _mail.decode().splitlines()) if r}
+
+
+XYR_ENC_SHA256 = "7294db309b47ab537062a5a43de55494de63082fdcb8ba5508cf778cab713b7e"
+_xyr = (HERE / "u11days-enc" / "enc.jsonl").read_bytes()
+if hashlib.sha256(_xyr).hexdigest() != XYR_ENC_SHA256:
+    raise SystemExit("u11days-enc/enc.jsonl differs from the fresh encoder's output")
+XYR_ENC = {(r["id"], r["place"], r["first"], r["last"]): r["xyr"] for r in map(json.loads, _xyr.decode().splitlines()) if r}
 
 
 def _apply_fix(cid, sub):
@@ -94,7 +106,7 @@ def refuse(qid, why):
 # place facts: reqnot, reqapp, ent, chg, mail; stay facts: mgr, gnot, gapp, canfz, nv, own, reqg.
 
 
-def stays_sub(year, stays, person=None, need=frozenset(), judgement=(), mail=None):
+def stays_sub(year, stays, person=None, need=frozenset(), judgement=(), mail=None, xyr=None):
     """need: which facts to enter: 'days' always; 'work' (emb, mgr, notice/approval, time zone, role, visa+entity);
     'device' (emb, notice/approval); 'ltr' (chg, mail); 'comp' (chg; mail from mail = {place id: u11-enc value}: a
     place absent or null there gets no mail fact); 'exp' (ltr + own, reqg)."""
@@ -121,6 +133,8 @@ def stays_sub(year, stays, person=None, need=frozenset(), judgement=(), mail=Non
                 if m is not None:
                     s.fact("mail", pl, m)
         s.stay(x, pl, first, last)
+        if "comp" in need and (xyr or {}).get(x) is not None:
+            s.fact("xyr", x, xyr[x])
         if "work" in need:
             s.fact("mgr", x, sf.get("mgr", True)).fact("nv", x, sf.get("nv", False))
             if pf.get("reqnot"):
@@ -148,6 +162,12 @@ def comp_mail(cid, stays, names):
         assert v is None or v == pf.get("mail", False), (cid, pl, v)
         out[pl] = v
     return out
+
+
+def comp_xyr(cid, stays, names):
+    """u11days-enc: the fresh seat's xyr per stay of a comp sub-case ({stay id: True / False / None}); every stay must be one
+    the seat listed (same place name, first and last day)."""
+    return {x: XYR_ENC[(cid, names[pl], first, last)] for (x, pl, _, _, first, last, _, _) in stays}
 
 
 def st(x, pl, name, first, last, pf=None, sf=None, onlist=False):
@@ -219,7 +239,8 @@ add("R011-3", stays_sub("2027", [PT("s1", "2027-09-01", "2027-12-31")], need={"l
 # R012: Lena, Spain 183 days in 2028 with a digital nomad visa where GitLab has an entity
 R012 = [ES("s1", "2028-01-01", "2028-07-01", sf=NV)]
 add("R012-1", stays_sub("2028", R012, need={"work"}), ("yn", "workok", "s1"))
-add("R012-2", stays_sub("2028", R012, need={"comp"}, mail=comp_mail("R012", R012, {"es": "Spain"})),
+add("R012-2", stays_sub("2028", R012, need={"comp"}, mail=comp_mail("R012", R012, {"es": "Spain"}),
+                     xyr=comp_xyr("R012", R012, {"es": "Spain"})),
     ("yn", "comp", "es"))
 add("R012-3", stays_sub("2028", R012, need={"ltr"}), ("yn", "mustltr", "es"))
 
@@ -231,13 +252,15 @@ add("R013-2", stays_sub("2027", R013, need={"ltr"}), ("yn", "mustltr", "pt"))
 # R014: Nico, Spain 184 days
 R014 = [ES("s1", "2027-07-01", "2027-12-31")]
 add("R014-1", stays_sub("2027", R014, need={"ltr"}), ("yn", "ltr", "es"))
-add("R014-2", stays_sub("2027", R014, need={"comp"}, mail=comp_mail("R014", R014, {"es": "Spain"})),
+add("R014-2", stays_sub("2027", R014, need={"comp"}, mail=comp_mail("R014", R014, {"es": "Spain"}),
+                     xyr=comp_xyr("R014", R014, {"es": "Spain"})),
     ("yn", "comp", "es"))
 
 # R015: Oona, Spain 10 days, mail to the Spain address
 R015 = [ES("s1", "2027-05-01", "2027-05-10", pf={"mail": True})]
 add("R015-1", stays_sub("2027", R015, need={"ltr"}), ("yn", "mustltr", "es"))
-add("R015-2", stays_sub("2027", R015, need={"comp"}, mail=comp_mail("R015", R015, {"es": "Spain"})),
+add("R015-2", stays_sub("2027", R015, need={"comp"}, mail=comp_mail("R015", R015, {"es": "Spain"}),
+                     xyr=comp_xyr("R015", R015, {"es": "Spain"})),
     ("yn", "comp", "es"))
 
 # R016: Pia, six stays, Toronto time zone role; manager approved Spain and Italy only; Italy breaks the time zone
