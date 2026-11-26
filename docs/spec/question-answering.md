@@ -1501,7 +1501,7 @@ the then-current statements of 5.1 as `def … : Prop`, with a `summarize` funct
 4.24.0 as
 
 ```text
-lake -d <home>/code/ve-testmap/lean env lean lean/SpecStubs_question-answering.lean
+lake -d <repo>/lean env lean lean/SpecStubs_question-answering.lean
 ```
 
 `ve-testmap` is a worktree detached at `c85797de`, this branch's base, with a built `.lake`; this worktree has no
