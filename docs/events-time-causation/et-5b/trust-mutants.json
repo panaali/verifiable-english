@@ -8582,5 +8582,5 @@
    "trusted": true
   }
  ],
- "where": "build-host-3"
+ "where": "cloud-vm-3"
 }
