@@ -113,8 +113,8 @@
   },
   "runner": {
     "arch": "aarch64",
-    "host": "mac-host",
-    "job": "mac-host:~/jobs/gate-arch-20261105-1-2154cbab",
+    "host": "mac-runner",
+    "job": "mac-runner:~/jobs/gate-arch-20261105-1-2154cbab",
     "known_failures": [],
     "known_failures_file": "<ops-repo>/mac-known-failures.txt",
     "local_overrides": [
