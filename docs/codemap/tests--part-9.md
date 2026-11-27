@@ -1,3 +1,4 @@
+- `tests/test_softnorms_contract.py` — Pilot contract checks: the existing soft validator still owns the verdict.
 - `tests/test_softnorms_public_contract.py` — The public soft-source rejection boundary of wire-contract-s4.md item 1.
 - `tests/test_source_words.py` — The source-word table and every boundary fixture are checked by Lean.
 - `tests/test_spare_ages_cutoffs.py` — spare-ages-cutoffs: bridges B2 and B3 read from the guide's birth-date cut-offs (W1-W7).
@@ -84,4 +85,3 @@
 - `tests/test_webapp.py` — Security boundary and library integration tests: no real model calls.
 - `tests/test_webapp_asimov.py` — The web app's Asimov section: every verdict shown is VE's, re-run here.
 - `tests/test_webapp_commands_env.py` — CI-8 (iv): `usecases/webapp-commands/environment.json` is Lean's print of `VE.Commands.Examples.E_web` and its lexicon, written only by `tools/webapp_commands_…
-- `tests/test_webapp_copy.py` — Reproducible, no-server copy measurement of the shipped web application.
