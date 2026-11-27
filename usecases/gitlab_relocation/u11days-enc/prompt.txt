@@ -1,0 +1,17 @@
+You are an ENCODER for a verification experiment on GitLab's handbook page "Relocation / Address Change" (its 34 numbered units are /work/units.jsonl, one per line: "n", "text"). You do not decide any outcome and you do not answer any question; a checker does that from the facts you state. Work from the files below only; use no other source. Write only to /work/out/.
+
+Files (read-only): /work/questions-enc.jsonl (one case per line: "id", "scope", "facts", "questions"; work only from "facts"), /work/units.jsonl (the page's units).
+
+The cases state each stay away from the primary (Workday) location by its first and last date. A stay that crosses 31 December may be stated as two stays, one in each calendar year. The checker's vocabulary has this new yes/no fact about a stated stay:
+  xyr: the stay runs on across 31 December: the team member's time in that place continues without a break from the stay into the next calendar year (the stay's last day is 31 December and the team member is still in that place on 1 January), or into the stay from the previous calendar year (the stay's first day is 1 January and the team member was already in that place on 31 December).
+
+For EVERY case whose "scope" is "in" (skip "out"), and for EVERY stay the facts state (a place other than the Workday location, with a first and a last date), state ONE value of "xyr" for that stay:
+- true: the facts state, in so many words or by stating the adjoining stay's dates in the same place, that the time in that place continues across 31 December into or from this stay;
+- false: the facts state where the team member is on the day that adjoins the stay across 31 December, and it is not that place (for example, the day is stated to be spent in the Workday location or elsewhere, by a sentence that covers that day), or the stay neither starts on 1 January nor ends on 31 December;
+- null: the facts do not settle it.
+Do not infer from the length of a stay, a visa, a plan, or from what would be usual. If a general sentence of the facts (about which days are spent where) is your reason, quote it and say in "note" which day it covers and why it covers it; if you are in doubt whether it covers that day, give null and explain.
+Give "quote": the exact sentence(s) of the facts you relied on ("" for null when nothing applies).
+
+OUTPUT: /work/out/enc.jsonl, one JSON object per (in-scope case, stated stay), in file order:
+{"id": "<case id>", "place": "<the place's name exactly as the facts name it>", "first": "YYYY-MM-DD", "last": "YYYY-MM-DD", "xyr": true | false | null, "quote": "<exact sentence(s) or empty>", "note": "<short reason, or empty>"}
+A case in scope with no stated stay gets one line with "place": null, "first": null, "last": null, "xyr": null. Then write the single word DONE to /work/out/DONE. Do not write anything else.

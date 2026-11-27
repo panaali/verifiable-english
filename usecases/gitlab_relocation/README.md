@@ -33,3 +33,14 @@ place (unit 11: "temporary locations for 183 days or less (short term relocation
 the YES side is unchanged. The comp sub-cases R012-2 / R014-2 / R015-2 now enter mail from a fresh Opus encoder seat
 (u11-enc/). Planted error M21 (the frozen R9), smoke cases S8-S8c, tests/test_gitlab_relocation_comp_mail.py. Result:
 manage-agents reviews/spare/statute-corpus/fidelity-check/sweep/tour-gitlab-relocation/u11/FIX.md.
+
+## After the fidelity check: compensation and the calendar year (branch fidfix-tour-gitlab-relocation-u11days-1126, target after-release)
+Row statute-latent-tour-gitlab-relocation-U11-days (fidelity step FL01 / FL02 on the U11-mail fix): the frozen R9 compared one
+year's days with 183, so a temporary stay of more than 183 days split at 31 December (the cases state it as two stays) got
+"no change to compensation" for each part, while unit 11 ("more than 183 days" / "183 days or less") counts no calendar year.
+Translation R20: comp's NO also requires every stay in the place to lie strictly inside the year, or to be stated not to run
+on across 31 December (fact xyr false); otherwise refused. The YES side is unchanged. R7 / R8 stay per calendar year (units
+15, 19). FL02 (days present vs working): not a departure under the brief's WORKING TIME convention, stated in every stay case
+(R20's text). The comp sub-cases R012-2 / R014-2 / R015-2 enter xyr from a fresh Opus encoder seat (u11days-enc/). Planted
+error M22, smoke cases S9-S9e (S1 and S8 now state xyr false), tests/test_gitlab_relocation_comp_year.py. Result: manage-agents
+reviews/spare/statute-corpus/fidelity-check/sweep/tour-gitlab-relocation/u11days/FIX.md.

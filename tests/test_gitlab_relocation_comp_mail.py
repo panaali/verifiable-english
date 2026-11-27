@@ -24,7 +24,9 @@ UC = Path(__file__).resolve().parents[1] / "usecases" / "gitlab_relocation"
 
 FORMS = {"mustltr": ("yn", "mustltr", "es"), "ltr": ("yn", "ltr", "es"), "st": ("yn", "st", "es"),
          "comp": ("yn", "comp", "es")}
-DAYS32 = [("2027-01-01", "2027-02-01")]
+# 32 days strictly inside the year (row -U11-days, translation R20: a stay touching 1 January or 31 December may run on
+# across the year boundary and gets no comp NO; this file tests the mail condition only). Was 1 January - 1 February.
+DAYS32 = [("2027-03-01", "2027-04-01")]
 DAYS200 = [("2027-01-01", "2027-07-19")]
 
 

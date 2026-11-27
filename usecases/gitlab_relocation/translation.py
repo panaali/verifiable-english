@@ -63,7 +63,8 @@ R8  Short-term stay (units 11-14; D4, D13): a stay is short-term when the long-t
     submitted (13); otherwise the text gives no outcome.
 R9  The digital nomad compensation rule (11; D4 days only): working in the place more than 183 days -> the compensation and
     employment agreement are updated (yes); 183 days or less in a temporary location (the permanent location not changing,
-    and, by R19, the mail not going to an address in the place) -> no change (no).
+    and, by R19, the mail not going to an address in the place, and, by R20, no stay there running on across 31
+    December) -> no change (no).
 R10 The relocation request (units 3, 20-26, 29, 31, 33; D5, D7): the request fails each condition below when the condition
     is not met; it is accepted (YES) only when no condition fails AND the case states GitLab's business approval (3, 20, 28;
     stated judgment); not accepted (NO) when some condition fails or the case states GitLab does not give business approval.
@@ -121,6 +122,20 @@ R19 Compensation and mail (unit 11, with 19; added AFTER the frozen run by row s
     refuses the long-term NO (and R8 the short-term YES) for such a place. So R9's NO also requires that the mail will not go
     to an address in the place, as R7's NO does: mail delivered there, or not stated, gives no compensation answer
     (refused). The YES side (more than 183 days) is unchanged.
+R20 Compensation and the calendar year (unit 11; added AFTER the frozen run by row
+    statute-latent-tour-gitlab-relocation-U11-days, branch fidfix-tour-gitlab-relocation-u11days-1126; the frozen R9 compared
+    one year's pd with 183, so a temporary stay of more than 183 days split at 31 December, which the cases state as two
+    stays, one in each year (the brief), got a definite "no change" for each part): unit 11 says "Working in a new location
+    for more than 183 days" and "Any time spent in temporary locations for 183 days or less" with no calendar-year limit,
+    unlike unit 15 ("in a single calendar year") and unit 19 ("in one calendar year"), which R7 keeps per year. A stay's
+    days are only known inside the sub-case's year, so R9's NO also requires, for every stay in the place, that the stay
+    lies strictly inside the year (its first day after 1 January and its last day before 31 December: it cannot run on into
+    another year) or that the case states it does not run on across 31 December (fact xyr false). A stay touching 1 January
+    or 31 December whose running on is stated (xyr true) or not stated gives no compensation answer (refused). The YES side
+    (more than 183 days in the year) is unchanged: days carried over from another year only add days. The days counted are
+    days present; the brief's WORKING TIME convention, stated in every stay case ("working time is spread evenly over the
+    days of that year"), makes a share of the days the same share of the time worked, so days present in the place are the
+    days working there (unit 11's "Working ... for more than 183 days"; fidelity flag FL02 of the U11-mail step).
 """
 from __future__ import annotations
 
@@ -145,6 +160,7 @@ BASES = {
     "sl": (DAY, "the stay's last day (stated)"),
     "sg": (NDAYS, "the elapsed days from the stay's first to its last day"),
     "sn": (NDAYS, "the stay's days (both the first and the last day counted)"),
+    "sy": (NDAYS, "the elapsed days from the stay's last day to 1 January of the next year"),
     # place
     "pd": (NDAYS, "the days in the place in the year"),
     # planned stay
@@ -203,6 +219,7 @@ FACTS = {
     "nv": "the stay is under a digital nomad visa",
     "own": "the stay is the team member's own decision",
     "reqg": "the stay is required by GitLab as part of the team member's role",
+    "xyr": "the stay runs on across 31 December (it began in the previous year or goes on into the next year)",
     # request
     "biz": "the stated judgment: GitLab gives business approval to the relocation",
     "elig": "the team member can establish eligibility to work in the destination without visa sponsorship provided by GitLab",
@@ -535,11 +552,27 @@ def _shortterm(ctx, lo=181, hi=185, planned_open=True):
     return out
 
 
-def _comp(ctx, strict=True, planned_open=True, mail_open=True):
+def _inside_year(ctx, s):
+    """R20: the stay s cannot run on into another year: its first day is after 1 January and its last day before 31
+    December of the sub-case's year (sy, the elapsed days from its last day to 1 January of the next year, is over 1), or
+    the case states it does not run on across 31 December (xyr false). Returns (its formula, the sy definitions)."""
+    y = ctx.year()
+    if y is None:
+        return Not(U("xyr", s)), []
+    sy = (elapsed(k("sl", s), k("yb", y), k("sy", s)), f"sy_{s}")
+    return Or(And(before(k("ya", y), k("sf", s)), Lt(nd(1), k("sy", s))), Not(U("xyr", s))), [sy]
+
+
+def _comp(ctx, strict=True, planned_open=True, mail_open=True, year_open=True):
     """R9 (unit 11): the digital nomad compensation rule, days only; R18: no NO for a place with a planned stay
     (planned_open=False: the frozen R9, planted error M20); R19: no NO unless the mail will not go to an address in the
-    place (mail_open=False: the frozen R9, planted error M21)."""
+    place (mail_open=False: the frozen R9, planted error M21); R20: no NO unless every stay there lies inside the year or
+    is stated not to run on across 31 December (year_open=False: the frozen R9, planted error M22)."""
     out = []
+    if year_open:
+        for s in ctx.of("stay"):
+            if _stay_place(ctx, s) is not None:
+                out += _inside_year(ctx, s)[1]
     for pl in ctx.of("place"):
         if not (ctx.children(pl, "stay") or ctx.children(pl, "plan")):
             continue
@@ -549,6 +582,8 @@ def _comp(ctx, strict=True, planned_open=True, mail_open=True):
             yes, no = Le(nd(183), k("pd", pl)), And(Lt(k("pd", pl), nd(183)), Not(U("chg", pl)))
         if mail_open:
             no = And(no, Not(U("mail", pl)))
+        if year_open:
+            no = And(no, *[_inside_year(ctx, s)[0] for s in ctx.children(pl, "stay")])
         if planned_open and ctx.children(pl, "plan"):
             no = None
         out += both(yes, no, "comp", pl)
@@ -664,7 +699,7 @@ UNITS = {
     10: ("NOT", None, "other:norm", "unit 10: 'responsible for understanding' a duty; 'typically granted', 'may be "
          "prohibited', 'may also require' (D10: blocks a yes only, R4)"),
     11: ("PART", _comp, "other:no outcome", "unit 11: more than 183 days -> compensation and agreement updated, 183 days or "
-         "less -> no change written (R9; R19: not where the mail goes to the place); 'qualify as a long term relocation' written with the D4 band (R7); 'can impact "
+         "less -> no change written (R9; R19: not where the mail goes to the place; R20: not for a stay that may run on across 31 December); 'qualify as a long term relocation' written with the D4 band (R7); 'can impact "
          "your ability to maintain the ... visa' has no outcome"),
     12: ("NOT", None, "other:norm", "unit 12: 'you are responsible for maintaining your health insurance, visas ...' and "
          "'Consider discussing' are duties with no outcome"),
@@ -948,6 +983,11 @@ MUTANTS = {
     # Must give comp NO for a 32-day place with mail delivered there (tests/test_gitlab_relocation_comp_mail.py; smoke S8).
     "M21": ("CONDITION: unit 11's no change without 'mail not delivered there' (the frozen R9: comp NO whatever the mail)",
             _swap(11, lambda b: _p(_comp, mail_open=False))),
+    # row statute-latent-tour-gitlab-relocation-U11-days (R20): the frozen R9, one year's part of a stay compared with 183.
+    # Must give comp NO for each year's part of a 213-day stay split at 31 December
+    # (tests/test_gitlab_relocation_comp_year.py; smoke S9).
+    "M22": ("COUNT: unit 11's days counted per calendar year (the frozen R9: comp NO for each part of a stay split at "
+            "31 December)", _swap(11, lambda b: _p(_comp, year_open=False))),
 }
 
 

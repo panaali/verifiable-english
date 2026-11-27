@@ -25,13 +25,18 @@ def place(s, x, name=None, onlist=False, reqnot=False, reqapp=False, chg=False, 
     return s.fact("reqnot", x, reqnot).fact("reqapp", x, reqapp).fact("chg", x, chg).fact("mail", x, mail)
 
 
-def stay(s, x, pl, first, last, mgr=True, gnot=False, gapp=False, canfz=True, nv=False, own=True, reqg=False):
+def stay(s, x, pl, first, last, mgr=True, gnot=False, gapp=False, canfz=True, nv=False, own=True, reqg=False, xyr=None):
+    """xyr (R20, added after the frozen run): the stated "the stay runs on across 31 December" fact; None: not stated."""
     s.stay(x, pl, first, last)
+    if xyr is not None:
+        s.fact("xyr", x, xyr)
     return (s.fact("mgr", x, mgr).fact("gnot", x, gnot).fact("gapp", x, gapp).fact("canfz", x, canfz).fact("nv", x, nv)
             .fact("own", x, own).fact("reqg", x, reqg))
 
 
-# S1: one stay in Spain from 1 January (R1-R3, R7, R9). 2027 has 365 days, 2028 366.
+# S1: one stay in Spain from 1 January (R1-R3, R7, R9). 2027 has 365 days, 2028 366. The stay is stated not to run on
+# from the previous year (xyr false; R20, added after the frozen run by row -U11-days, keeps these hand answers; S9d is
+# the same stay with xyr not stated).
 for i, (y, last, exp) in enumerate((
         ("2027", "2027-07-02", {"resok": "OPEN", "comp": "no", "ltr": "OPEN", "mx": "OPEN", "outok": "OPEN"}),  # 183 out, 182 in
         ("2027", "2027-07-01", {"resok": "yes", "comp": "no", "ltr": "OPEN", "st": "OPEN", "outok": "yes"}),    # 182 out, 183 in
@@ -41,7 +46,7 @@ for i, (y, last, exp) in enumerate((
         ("2027", "2027-06-30", {"resok": "yes", "comp": "no", "ltr": "no", "mustltr": "no", "st": "yes"}))):    # 181 out
     s = person().year(y)
     place(s, "es")
-    stay(s, "s1", "es", f"{y}-01-01", last)
+    stay(s, "s1", "es", f"{y}-01-01", last, xyr=False)
     qs = []
     for pred, e in exp.items():
         form = ("num", "mx", "y") if pred == "mx" else ("yn", pred, "y" if pred in ("resok", "outok") else "es")
@@ -154,11 +159,29 @@ for cid, stays, chg, exp in (("S7", (), False, {"mustltr": "OPEN", "ltr": "OPEN"
 
 # S8 (R19, row statute-latent-tour-gitlab-relocation-U11-mail, added after the frozen run): Spain, 32 stated days, permanent
 # location not changing, mail delivered to an address there: no compensation NO, as no long-term NO / short-term YES (the
-# frozen R9 answered no: M21). S8b: the same with no mail there: the frozen answers. S8c: 200 days with mail: yes.
+# frozen R9 answered no: M21). S8b: the same with no mail there: the frozen answers. S8c: 200 days with mail: yes. The stay
+# from 1 January is stated not to run on from the previous year (xyr false, R20; row -U11-days).
 for cid, last, mail, exp in (("S8", "2027-02-01", True, {"ltr": "OPEN", "st": "OPEN", "comp": "OPEN"}),
                              ("S8b", "2027-02-01", False, {"ltr": "no", "st": "yes", "comp": "no"}),
                              ("S8c", "2027-07-19", True, {"ltr": "yes", "st": "no", "comp": "yes"})):
     s = person().year("2027")
     place(s, "es", mail=mail)
-    stay(s, "s1", "es", "2027-01-01", last)
+    stay(s, "s1", "es", "2027-01-01", last, xyr=False)
     case(cid, [{"spec": s, "questions": [q(f"{cid}-{a}", ("yn", a, "es"), v) for a, v in exp.items()]}])
+
+# S9 (R20, row statute-latent-tour-gitlab-relocation-U11-days, added after the frozen run): unit 11 counts "more than 183
+# days" / "183 days or less" with no calendar year. One 213-day stay in Spain, 1 September 2027 - 31 March 2028, stated as
+# two stays, one in each year (S9: the 2027 part, 122 days; S9b: the 2028 part, 91 days), permanent location not changing,
+# no mail there, running on not stated: no compensation NO for either part (the frozen R9 answered no: M22); R7 / R8 stay
+# per calendar year (units 15, 19). S9c: the 2027 part stated to run on (xyr true): no comp NO. S9d: S1's 183-day stay from
+# 1 January 2028 with xyr not stated: no comp NO. S9e: 184 days to 31 December 2027 stated to run on: comp yes (carried
+# days only add days).
+for cid, y, a, b, xyr, exp in (("S9", "2027", "2027-09-01", "2027-12-31", None, {"ltr": "no", "st": "yes", "comp": "OPEN"}),
+                               ("S9b", "2028", "2028-01-01", "2028-03-31", None, {"ltr": "no", "st": "yes", "comp": "OPEN"}),
+                               ("S9c", "2027", "2027-09-01", "2027-12-31", True, {"comp": "OPEN"}),
+                               ("S9d", "2028", "2028-01-01", "2028-07-01", None, {"comp": "OPEN"}),
+                               ("S9e", "2027", "2027-07-01", "2027-12-31", True, {"comp": "yes"})):
+    s = person().year(y)
+    place(s, "es")
+    stay(s, "s1", "es", a, b, xyr=xyr)
+    case(cid, [{"spec": s, "questions": [q(f"{cid}-{k}", ("yn", k, "es"), v) for k, v in exp.items()]}])

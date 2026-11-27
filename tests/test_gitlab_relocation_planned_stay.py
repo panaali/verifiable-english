@@ -91,7 +91,9 @@ def test_stated_stays_over_six_months_with_plan_still_yes(uc):
 
 def test_place_without_plan_unchanged(uc):
     """Guard: a place with stated stays only keeps the frozen answers (32 days: no, short-term, no change)."""
-    got = ask(uc, spain(uc, plan=False, stays=[("2027-01-01", "2027-02-01")]))
+    # 1 March - 1 April: strictly inside the year (row -U11-days, translation R20: a stay touching 1 January may run on
+    # from the previous year and gets no comp NO). Was 1 January - 1 February.
+    got = ask(uc, spain(uc, plan=False, stays=[("2027-03-01", "2027-04-01")]))
     assert got == {"mustltr": "no", "ltr": "no", "st": "yes", "comp": "no"}
 
 
