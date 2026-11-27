@@ -271,17 +271,17 @@
    }
   }
  ],
- "seal_id": "4b42ef653db764bffac93f68fb672c9b3a6d9088754f80cde733cab7d63b3fa5",
+ "seal_id": "2f6a03016ec1d020c1b7a98392069f55c1082d6aa46bae81bb6f6cefab5e5771",
  "sources": [
   {
    "kind": "corpus source",
    "path": "bench/PROFILE-GOLDEN.json",
-   "sha256": "61f62c4aef76b22f6982f07049da7cef933973cd9e2a5df406912a164e122b0e"
+   "sha256": "89b3bf1aa27c5d0f19adeb3a9769694ef574580d3f42efc89aecd82f33377e07"
   },
   {
    "kind": "entry-point caller",
    "path": "bench/profile_english.py",
-   "sha256": "dd252514a6597efa74ca94c6f62c9f621dda1a6910d25a5ce7bf189ce7f295c1"
+   "sha256": "c23b3989993f7efe37160a461b1cd4ad70af3f893a062aabf067ced2a5be914d"
   },
   {
    "kind": "corpus source",
@@ -391,7 +391,7 @@
   {
    "kind": "entry-point caller",
    "path": "tests/test_assist.py",
-   "sha256": "f318d286d03c1f3d7d6952ffb944beb7a21a4f83e6761003532d1ba6819fc3fc"
+   "sha256": "158cd72be2ba7ca5a47d07735440e864a6ed15d2eac8200dea6889d3b3f10eb2"
   },
   {
    "kind": "entry-point caller",
@@ -691,7 +691,7 @@
   {
    "kind": "corpus source",
    "path": "usecases/bluedot-grant/document.ve.md",
-   "sha256": "e896a62b6772dc1d004111452d6bc4f61a1b17c20ccecd6242c31e584a65710f"
+   "sha256": "f071e50bbbf175a753d30c401fb084a4e7f0b9300817caa616a52e46ece30f0b"
   },
   {
    "kind": "corpus source",
