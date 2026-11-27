@@ -1,0 +1,8 @@
+- `usecases/wmf_nonpublic_access/bridge/test_bridge.py` — Tests of the WMF bridge (python3 -I test_bridge.py).
+- `usecases/wmf_nonpublic_access/bridge/wmf_bridge.py` — The one bridge script for the WMF Access to Nonpublic Personal Data Policy (statute corpus batch 4; ISOLATION.md D4).
+- `usecases/wmf_nonpublic_access/cases.py` — The encoder's cases, from questions-enc.jsonl ONLY (sha256 checked at import).
+- `usecases/wmf_nonpublic_access/encode.py` — The encoder's facts for one case (cases.py).
+- `usecases/wmf_nonpublic_access/grade.py` — Compare a run file with the sealed answers (sha256 checked).
+- `usecases/wmf_nonpublic_access/run.py` — Run VE on the WMF nonpublic-data policy cases (cases.py; statute corpus batch 4) and write the run file.
+- `usecases/wmf_nonpublic_access/smoke_test.py` — Smoke test on MADE-UP cases (not from the question file), written with the translation: the staged route (Python prover, no Lean) must give the hand-worked ans…
+- `usecases/wmf_nonpublic_access/translation.py` — Wikimedia Foundation Access to Nonpublic Personal Data Policy (oldid 556416; statute corpus batch 4, NON-STATUTE (e)): the VE translation, one pass with today'…

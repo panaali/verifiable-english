@@ -1,0 +1,9 @@
+- `usecases/posthog_leave/bridge/posthog_bridge.py` — The ONE bridge script of the PostHog 'Time off' translation (statute corpus batch 4, posthog-leave).
+- `usecases/posthog_leave/bridge/test_bridge.py` — Tests of posthog_bridge.py (python3 -I test_bridge.py): hand-worked dates.
+- `usecases/posthog_leave/cases.py` — The encoder's cases, from questions-enc.jsonl ONLY (sha256 checked at import).
+- `usecases/posthog_leave/encode.py` — The encoder's facts for one case (cases.py).
+- `usecases/posthog_leave/grade.py` — Compare a run file with the sealed answers (sha256 checked).
+- `usecases/posthog_leave/run.py` — Run VE on the PostHog "Time off" cases (cases.py; statute corpus batch 4, posthog-leave) and write the run file.
+- `usecases/posthog_leave/smoke_cases.py` — Made-up cases written with the translation (NOT from the question file), hand-worked answers in EXPECT.
+- `usecases/posthog_leave/smoke_test.py` — Smoke test: the made-up cases of smoke_cases.py (not from the question file) against hand-worked answers, then every planted error must change at least one of …
+- `usecases/posthog_leave/translation.py` — PostHog handbook "Time off" (statute corpus batch 4, text 2, NON-STATUTE (b) leave policy): the VE translation, one pass with today's language.

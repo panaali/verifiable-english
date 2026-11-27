@@ -214,7 +214,7 @@ bounded option of adv0725 item 2; tm-nightly.sh refuses any value outside 1800-3
 service process. To take only the idle cores, drop `TM_NIGHTLY_BUILD_TIMEOUT=3600` from the last line.
 
 The restart starts a final-coverage sweep at once, as the tm-nightly-complete restart did (that is intended: tonight's
-idle cores). The first local part builds Lean once in `<home>/code/ve-tm-nightly-l1` (~55 min at 5 cores, measured), and later
+idle cores). The first local part builds Lean once in `<repo>` (~55 min at 5 cores, measured), and later
 parts at that head start at once. Stop new local parts without a restart: `touch TM_IDLE.off` (rm to resume). Undo:
 `systemctl --user stop 've-tmidle-*'` (a running local part), then mv tm-nightly.sh.bak-$S-tmidle back and restart the
 scope with `TM_NIGHTLY_POOLS=remote`, as above. A stop of the service scope does not stop a running local part, which

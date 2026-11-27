@@ -61,6 +61,7 @@
 - `tests/test_conformance.py` — (no module docstring)
 - `tests/test_consolidation_tools.py` — Step 0 of docs/CONSOLIDATION-PLAN.md: the trust budget (TB), the statement dump (ST) and the Lean output differential (OUT), with the input recorder OUT replay…
 - `tests/test_constitution_w6a_controls.py` — Authored age reading and negative controls; no source-fidelity claim.
+- `tests/test_copilot_ext_policy_fidelity_fix.py` — GitHub Copilot Extension Developer Policy (usecases/copilot_ext_policy): latent departures found by the fidelity sweep, fixed in the rule (rows statute-latent-…
 - `tests/test_count_w6a.py` — Pinned W6 counting expansion and finite evaluation envelope.
 - `tests/test_coverage_dashboard.py` — (no module docstring)
 - `tests/test_cpu_bounds.py` — The CPU-time bound that replaces elapsed-time bounds on backend batches.
@@ -86,5 +87,3 @@
 - `tests/test_definitions_carried.py` — defs-carried-gate-stage1-1119: the report-mode definitions-carried checker (tools/defs_carried.py).
 - `tests/test_definitions_differential.py` — Differential elaboration of definitions (PLAN-EXPAND2 W3(7)).
 - `tests/test_definitions_english.py` — English authoring of definitions, glossaries of synonyms and citations (W3, VISION 'Synonyms and varied wording').
-- `tests/test_defs_carried_oos.py` — defs-carried-oos-measure-1119: the out-of-sample fixture, the drawn-flag list and the measurement script.
-- `tests/test_defs_repair_anthropic_rsp_1119.py` — defs-repair-anthropic-rsp-1119: each KEPT row of the RSP definitions audit carries its source definition verbatim.

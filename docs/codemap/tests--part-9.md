@@ -1,3 +1,22 @@
+- `tests/test_spare_ages_cutoffs.py` — spare-ages-cutoffs: bridges B2 and B3 read from the guide's birth-date cut-offs (W1-W7).
+- `tests/test_spare_ages_dates.py` — spare-ages-dates: pensionable age, the 80th birthday and the qualifying week worked out from the source text.
+- `tests/test_speech_acts.py` — Deterministic experimental speech-act core fixtures (no trusted route).
+- `tests/test_speech_acts_acts0.py` — CI-5: `speech-acts@0` with `acts@0`, simple acts only (commands-imperatives 9), through the service and the saved A/B.
+- `tests/test_speech_acts_conformance.py` — Shared section-9 speech-act fixtures across Python, Lean, and Rust FOL evaluation.
+- `tests/test_speech_acts_lean.py` — The Lean `ve_speech_acts_route` on hand-written fixtures of speech-acts.md section 9.
+- `tests/test_speech_polar_lean.py` — Speech acts' polar questions and their `Must`/`Can` refusal, read by Lean (question answering Q1.4, Q1.4b).
+- `tests/test_speech_source_lean.py` — The Lean decoded-source wrapper (`speech-source`, docs/spec/speech-acts.md 8.5) against Python's `SpeechSource`.
+- `tests/test_speech_source_relay.py` — The bound Python transport for VE.SpeechActs.Source.report.
+- `tests/test_speech_source_switch.py` — The 11b public projection against the frozen pre-switch W2 checker.
+- `tests/test_srccov_anthropic_rsp_1119.py` — srccov-anthropic-rsp-1119: the RSP source text the coverage map found missing is carried word for word, and the units it found out of scope with no record are …
+- `tests/test_srccov_asimov_extended_1119.py` — srccov-asimov-extended-1119: the source-coverage rows of asimov-extended that need no rule line.
+- `tests/test_srccov_claude_constitution_pilot_1119.py` — srccov-claude-constitution-pilot-1119: the carried probe records 26 source sentences that state no rule.
+- `tests/test_srccov_eligibility_1119.py` — srccov-eligibility-1119: the source units the coverage map found unshown are now carried or recorded.
+- `tests/test_srccov_math_mini_paper_1119.py` — srccov-math-mini-paper-1119: the paper's Definition D1 is carried word for word in the legend its rule uses.
+- `tests/test_srccov_openai_preparedness_1119.py` — srccov-openai-preparedness-1119: the PF legends carry their source text, and twelve no-rule units are recorded.
+- `tests/test_srccov_rl_anthropic_rsp_1121.py` — srccov-rl-anthropic-rsp-1121: the 3.6.1 reviewer selection criteria are rule lines the reader is shown.
+- `tests/test_srccov_rl_claude_constitution_pilot_1121.py` — srccov-rl-claude-constitution-pilot-1121: the three 'translation omission' units are reading choices, not omissions.
+- `tests/test_srccov_rl_eligibility_1121.py` — srccov-rl-eligibility-1121: the kept 'none: translation omission' units are carried by rule lines.
 - `tests/test_srccov_rl_news_article_1121.py` — srccov-rl-news-article-1121: the news-article units tagged 'none: translation omission' and why none is carried.
 - `tests/test_srccov_rl_openai_preparedness_1121.py` — srccov-rl-openai-preparedness-1121: the condition test for the rule line that carries 4.2's sufficiency basis.
 - `tests/test_srccov_rl_safety_framework_1121.py` — srccov-rl-safety-framework-1121: FSF 1.3.4's two mitigation-evaluation sentences, carried by rule lines.
@@ -30,6 +49,7 @@
 - `tests/test_testing_profile_doc.py` — docs/testing-profile.md states the numbers of its measurement artifacts (testperf review C).
 - `tests/test_time_surface_w6a.py` — Restricted W6 wording derivations; whole document English remains gated.
 - `tests/test_time_w6a.py` — Seven W6a date operations: endpoint and duration behavior on frozen core.
+- `tests/test_tour.py` — The newcomer tour (tour/README.md): every stop's output, the page, and the tour's texts stay as recorded.
 - `tests/test_trust_budget.py` — The trust budget ratchet on the live tree (architecture decision D3): trusted Lean lines (K, S and untied [V]) rise only by an allowance the DRI signs, recorde…
 - `tests/test_trust_mutants.py` — tools/trust_mutants.py on a tiny Lean package (speed-trustmut step 3): a well-guarded definition has no survivor, a guard over `[]` leaves survivors, a failing…
 - `tests/test_trust_mutants_max_errors.py` — tools/trust_mutants.py never settles on a list Lean capped at `maxErrors` (tm-nightly-unknown-disposition-2; the nightly's M186 and M417: `lean/VE/Presuppositi…
@@ -43,6 +63,7 @@
 - `tests/test_usecase_key_transcription.py` — Every frozen-key use case: answer-key.json is a cell-for-cell transcription of PLAN.md section 6.
 - `tests/test_vacuity.py` — (no module docstring)
 - `tests/test_ve_iface.py` — (no module docstring)
+- `tests/test_ved_first_year_latent_1ga1a.py` — Vehicle excise duty, VERA 1994 Sch 1 Part 1AA (usecases/ved_first_year): the 1GA(1A) motor-caravan exclusion (row statute-latent-ved-first-year-I1, covering la…
 - `tests/test_views.py` — Empirical injectivity, controlled vocabulary, and adversarial scope cases.
 - `tests/test_views_polish.py` — Review regressions: lexical limits, shared scopes, cells, and measurements.
 - `tests/test_w1_delta_suite.py` — The W1 delta's suite corpus and its tagging plugin (`docs/en-e3-norm/en-2/w1_delta.py`; en-e3bb review F1).
@@ -63,16 +84,3 @@
 - `tests/test_wire_contract_engine.py` — Independent cases for the format-1 diagnostic interpreter.
 - `tests/test_wire_contract_faults.py` — The fault catalogue and the oracle of the soft-norms gate (wire-contract.md 8.3), checked without Lean.
 - `tests/test_wire_contract_generator.py` — Selection and oracle rules are independent of any profile catalogue.
-- `tests/test_wire_contract_lean.py` — The Lean wire contract engine (service mode `diagnose`) on the engine corpus of docs/spec/wire-contract.md 8.1.
-- `tests/test_wire_contract_lint.py` — The tooling fixtures of docs/spec/wire-contract.md 8.2 (L1 to L13 and L15; L14 is in tests/test_wire_contract_lean.py), and the lint rules the wire review foun…
-- `tests/test_wire_contract_precondition.py` — Ground the S3-pre inherited-profile discrepancy with a reachable case.
-- `tests/test_wire_contract_rust.py` — The generated Rust contract tables and the Rust engine (docs/spec/wire-contract-s4-2.md 9).
-- `tests/test_wire_contract_s4_lean.py` — Stage S4 item 1, the Lean and tooling fixtures (docs/spec/wire-contract-s4.md section 8.4).
-- `tests/test_wire_contract_s5_admission.py` — Admission boundary checks for the two S5 units in shadow (wire-contract-s5.md 2.6, 7.2, 8.3).
-- `tests/test_wire_contract_s5_lean.py` — Stage S5 item 1, the Lean side (docs/spec/wire-contract-s5.md 2.5, 5.2 and the fixtures of 8.1, 8.2, 8.6).
-- `tests/test_wire_contract_soft_lean.py` — The pilot contract soft-norms@0 in the Lean engine (`ve_diagnose soft-norms@0`), docs/spec/wire-contract.md section 6 and 8.3, against the hand-derived records…
-- `tests/test_wire_contract_three_way.py` — One submission compared with the spec record, Python and Lean engines.
-- `tests/test_wire_gate_corpus.py` — The soft-norms gate's corpus condition (wire loop final, wire2 loop): the gate replays every `soft-norms@0` input that the contract and soft tests submit, ever…
-- `tests/test_words.py` — F2 (qa-q2 review): one owner of situation and point wording (plan Q2.4).
-- `tests/usecase_scope.py` — Load a use case's script with its own sibling modules, apart from every other use case's.
-- `tests/wire_contract_l8.lean` — L8 of docs/spec/wire-contract-s5.md 8.6, over the corpus: the syntax walk of `VE.WireContract.Hooks.Norms` (`synFormula`) and `Norms.Wire.budgetFormula`, on ev…

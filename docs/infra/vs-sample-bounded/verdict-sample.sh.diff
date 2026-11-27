@@ -23,7 +23,7 @@
 +# also the budget when the cloud gives no run time. The reference's jobs: VM VS_REF_JOBS (6), cloud-vm-2 8.
  M=${VS_MANAGE_DIR:-<ops-repo>}
  f=${1:A}; [ -f "$f" ] || { print -u2 "usage: verdict-sample.sh <job.json>"; exit 2; }
- D=${f:h}; J=${CLOUD_JOBS_DIR:-$M/cloud-jobs}; SRC=${VE_EXPORT_SRC:-<home>/code/verifiable-english}
+ D=${f:h}; J=${CLOUD_JOBS_DIR:-$M/cloud-jobs}; SRC=${VE_EXPORT_SRC:-<repo>}
 @@ -55,8 +68,8 @@
  python3 -I $M/actions-health.py vstart $J $f $$ >> $log 2>&1
  [ -s $cj ] || { row "not run" "no cloud-verdicts.json in $D"; msg "verdict sample of $job not run: no cloud-verdicts.json in $D"; vdone notrun "no cloud-verdicts.json"; exit 1; }
@@ -121,7 +121,7 @@
    else W=<repo>$job
      [ -e $W ] && git -C $SRC worktree remove --force $W 2>> $log
      git -C $SRC worktree add -q --detach $W $vh 2>> $log || { row "not run" "cannot make worktree $W at ${vh[1,9]}"; msg "verdict sample of $job not run: worktree"; vdone notrun "cannot make worktree"; return 1; }
-     cp -a --reflink=auto ${VS_SHARE_MAIN:-<home>/code/ve-share-main}/lean/.lake $W/lean/.lake 2>> $log
+     cp -a --reflink=auto ${VS_SHARE_MAIN:-<repo>}/lean/.lake $W/lean/.lake 2>> $log
 -    (cd $W && uv sync --frozen -q && (cd lean && lake build > $D/vm-ref-lake.log 2>&1); \
 -      uv run --frozen python tools/trust_mutants.py $args --jobs 6 --json $ref > $D/vm-ref-tm.log 2>&1); trc=$?
 +    (cd $W && uv sync --frozen -q && (cd lean && lake build > $D/vm-ref-lake.log 2>&1))

@@ -1,0 +1,7 @@
+- `usecases/copilot_ext_policy/cases.py` — The encoder's cases, from questions-enc.jsonl ONLY (sha256 checked at import).
+- `usecases/copilot_ext_policy/encode.py` — The encoder for the Copilot Extension policy translation: a case spec (cases.py, smoke_cases.py) -> the translation's Ctx and the stated facts.
+- `usecases/copilot_ext_policy/grade.py` — Compare a run file with the sealed answers (sha256 checked).
+- `usecases/copilot_ext_policy/run.py` — Run VE on the GitHub Copilot Extension Developer Policy cases (cases.py; statute corpus batch 4, NON-STATUTE (c), STAND-IN) and write the run file.
+- `usecases/copilot_ext_policy/smoke_cases.py` — Made-up smoke cases (written with the translation, before questions-enc.jsonl was opened), hand-worked from the readings R1-R12 of translation.py, not by runni…
+- `usecases/copilot_ext_policy/smoke_test.py` — Smoke test on made-up cases (smoke_cases.py; written with the translation, not from the question file): the staged route (no Lean) gives the hand-worked answer…
+- `usecases/copilot_ext_policy/translation.py` — GitHub Copilot Extension Developer Policy (statute corpus batch 4, NON-STATUTE (c), STAND-IN): the VE translation, one pass with today's language.

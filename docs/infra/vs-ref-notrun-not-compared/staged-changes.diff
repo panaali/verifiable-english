@@ -179,7 +179,7 @@
 +# findref never reuses it (it also skips any record with "partial"). VS_MANAGE_DIR (tests only): this directory.
 +M=${VS_MANAGE_DIR:-<ops-repo>}
  f=${1:A}; [ -f "$f" ] || { print -u2 "usage: verdict-sample.sh <job.json>"; exit 2; }
- D=${f:h}; J=${CLOUD_JOBS_DIR:-$M/cloud-jobs}; SRC=${VE_EXPORT_SRC:-<home>/code/verifiable-english}
+ D=${f:h}; J=${CLOUD_JOBS_DIR:-$M/cloud-jobs}; SRC=${VE_EXPORT_SRC:-<repo>}
  AFLAG=${ACTIONS_POOL_FLAG:-$M/ACTIONS_POOL}; FLAG=${CLOUD_TRIAL_FLAG:-$M/CLOUD_TRIAL}; TLOG=${CLOUD_TRIAL_LOG:-$M/reviews/cloud-trial-20261028.md}
 @@ -45,25 +54,35 @@
  vdone(){ python3 -I $M/actions-health.py vdone $J $f $1 "$2" >> $log 2>&1; }  # dri-advfix6: outcome -> obligation met or pending
@@ -718,7 +718,7 @@
 +        self.assertEqual([a[i + 1] for i, x in enumerate(a) if x == "--budget"], ["7200"])
 +        self.assertIn("--only", a)  # the rest stands: --only, --base, worktree-relative --test
 +        self.assertEqual(a[a.index("--base") + 1], "039d3dd5190e5eea878d24c4f88af811dfd05914")
-+        self.assertFalse([x for x in a if x.startswith("<home>/code/ve-tm-nightly/")])
++        self.assertFalse([x for x in a if x.startswith("<repo>/")])
 +        self.vs(ref=PARTIAL, rc=4)  # the default budget
 +        a = rt(f"{self.T}/tm.args").split("\n")
 +        self.assertEqual([a[i + 1] for i, x in enumerate(a) if x == "--budget"], ["21600"])

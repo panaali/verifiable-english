@@ -1,0 +1,9 @@
+- `usecases/gitlab_us_benefits/bridge.py` — The ONE bridge script of the GitLab US benefits translation (statute corpus batch 5): calendar dates the language has no step for.
+- `usecases/gitlab_us_benefits/cases.py` — The encoder's cases, from questions-enc.jsonl ONLY (sha256 checked at import).
+- `usecases/gitlab_us_benefits/encode.py` — The encoder's helper for the GitLab US benefits translation (statute corpus batch 5): a sub-case spec (cases.py, smoke_cases.py) -> the translation's Ctx and t…
+- `usecases/gitlab_us_benefits/grade.py` — Compare a run file with the sealed answers (sha256 checked).
+- `usecases/gitlab_us_benefits/run.py` — Run VE on the GitLab US benefits cases (cases.py; GitLab handbook 'GitLab Inc (US) Benefits', statute corpus batch 5) and write the run file.
+- `usecases/gitlab_us_benefits/smoke_cases.py` — Made-up smoke cases for the GitLab US benefits translation, each answer worked by hand from the readings (not from any writer's case: none existed when this fi…
+- `usecases/gitlab_us_benefits/smoke_test.py` — Smoke test: run the made-up cases (smoke_cases.py) through run.py with Lean and compare with the hand answers.
+- `usecases/gitlab_us_benefits/test_bridge.py` — Tests of bridge.py (made-up dates worked by hand).
+- `usecases/gitlab_us_benefits/translation.py` — GitLab handbook 'GitLab Inc (US) Benefits' (statute corpus batch 5, NON-STATUTE (f) benefit plan summary): the VE translation, one pass with today's language.

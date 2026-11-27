@@ -1,0 +1,10 @@
+- `usecases/pensions_ae/bridge/make_inputs.py` — Write bridge/inputs.jsonl from cases.py (no computing: the stated values are copied).
+- `usecases/pensions_ae/bridge/pae_bridge.py` — The ONE bridge script of the Pensions Act 2008 ss.
+- `usecases/pensions_ae/bridge/test_bridge.py` — Tests of pae_bridge.py (python3 -I test_bridge.py): hand-worked dates and ages.
+- `usecases/pensions_ae/cases.py` — The encoder's cases, from questions-enc.jsonl ONLY (sha256 checked at import).
+- `usecases/pensions_ae/encode.py` — The encoder's facts for one case (cases.py).
+- `usecases/pensions_ae/grade.py` — Compare a run file with the sealed answers (sha256 checked).
+- `usecases/pensions_ae/run.py` — Run VE on the Pensions Act 2008 ss.
+- `usecases/pensions_ae/smoke_cases.py` — Made-up smoke cases (written with the translation, NOT from the question file), hand-worked answers in EXPECT.
+- `usecases/pensions_ae/smoke_test.py` — Smoke test: the made-up cases of smoke_cases.py (not from the question file) against hand-worked answers, then every planted error must change at least one of …
+- `usecases/pensions_ae/translation.py` — Pensions Act 2008 ss.

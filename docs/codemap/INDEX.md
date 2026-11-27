@@ -18,7 +18,7 @@ Regenerated on every merge to main; on a branch it may lag that branch's own cha
 - [docs/en-e3-norm/](docs__en-e3-norm.md) — 3 modules — -
 - [docs/english-lean/](docs__english-lean.md) — 2 modules — -
 - [docs/events-time-causation/](docs__events-time-causation.md) — 1 modules — -
-- [docs/infra/](docs__infra.md) — 55 modules — -
+- [docs/infra/](docs__infra.md) — 57 modules — -
 - [docs/judgment-terms/](docs__judgment-terms.md) — 8 modules — -
 - [docs/kernel/](docs__kernel.md) — 25 modules — -
 - [docs/lean-first/b0/](docs__lean-first__b0.md) — 1 modules — -
@@ -142,14 +142,15 @@ Regenerated on every merge to main; on a branch it may lag that branch's own cha
 - [research/](research.md) — 2 modules — -
 - [rust/](rust.md) — 37 modules — -
 - [tests/ part 1](tests--part-1.md) — 88 modules — -
-- [tests/ part 2](tests--part-2.md) — 90 modules — -
-- [tests/ part 3](tests--part-3.md) — 84 modules — -
-- [tests/ part 4](tests--part-4.md) — 80 modules — -
-- [tests/ part 5](tests--part-5.md) — 87 modules — -
-- [tests/ part 6](tests--part-6.md) — 81 modules — -
-- [tests/ part 7](tests--part-7.md) — 83 modules — -
-- [tests/ part 8](tests--part-8.md) — 78 modules — -
-- [tests/ part 9](tests--part-9.md) — 78 modules — -
+- [tests/ part 2](tests--part-2.md) — 89 modules — -
+- [tests/ part 3](tests--part-3.md) — 83 modules — -
+- [tests/ part 4](tests--part-4.md) — 77 modules — -
+- [tests/ part 5](tests--part-5.md) — 82 modules — -
+- [tests/ part 6](tests--part-6.md) — 86 modules — -
+- [tests/ part 7](tests--part-7.md) — 79 modules — -
+- [tests/ part 8](tests--part-8.md) — 81 modules — -
+- [tests/ part 9](tests--part-9.md) — 86 modules — -
+- [tests/ part 10](tests--part-10.md) — 14 modules — -
 - [tests/fixtures/](tests__fixtures.md) — 3 modules — -
 - [tests/frozen_speech/](tests__frozen_speech.md) — 4 modules — Frozen pre-switch speech oracle.
 - [tools/ part 1](tools--part-1.md) — 94 modules — -
@@ -158,6 +159,7 @@ Regenerated on every merge to main; on a branch it may lag that branch's own cha
 - [tools/evidence/](tools__evidence.md) — 7 modules — The evidence toolkit (docs/ARCHITECTURE-REVIEW-2026-10.md, T6 and AR-5a): one implementation of each batch measurement, so a batch writes `docs/<track>/<batch>…
 - [tools/fidmech/](tools__fidmech.md) — 16 modules — Fidelity mechanics: report-only text checks of a translation's header quotes against its pinned source.
 - [tools/hooks/](tools__hooks.md) — 1 modules — `pre-commit` runs fast checks on the **staged** content of a commit.
+- [tour/](tour.md) — 7 modules — Verifiable English (VE) reads rules written in English and answers questions about them.
 - [usecases/](usecases.md) — 9 modules — -
 - [usecases/agent-policy/](usecases__agent-policy.md) — 8 modules — This case checks a tool-use policy for a coding assistant agent, and an action log of that agent, both **written directly in VE**.
 - [usecases/anthropic-rsp/](usecases__anthropic-rsp.md) — 8 modules — This case translates a published frontier-lab safety policy into VE: Anthropic's *Responsible Scaling Policy*, version 3.4, effective 8 July 2026.
@@ -166,26 +168,35 @@ Regenerated on every merge to main; on a branch it may lag that branch's own cha
 - [usecases/claude-constitution-excerpt/](usecases__claude-constitution-excerpt.md) — 1 modules — -
 - [usecases/claude-constitution-pilot/](usecases__claude-constitution-pilot.md) — 5 modules — -
 - [usecases/closure-induction/](usecases__closure-induction.md) — 1 modules — All four deductions in [results.json](results.json) are certified by Python replay and the independently proved Lean checker.
+- [usecases/copilot_ext_policy/](usecases__copilot_ext_policy.md) — 7 modules — Row statute-corpus-github-copilot-ext (manage-agents reviews/SPARE-CAPACITY-TRACK-20261123.md, statute corpus batch 4).
 - [usecases/ei_canada/](usecases__ei_canada.md) — 7 modules — Row statute-corpus-ei-canada (manage-agents reviews/SPARE-CAPACITY-TRACK-20261123.md, statute corpus batch 2).
 - [usecases/eligibility/](usecases__eligibility.md) — 7 modules — This use case tests whether VE gets the **right answer** on a real benefit rule, not only whether it can state the rule.
+- [usecases/ftr_per_diem/](usecases__ftr_per_diem.md) — 8 modules — Federal Travel Regulation, 41 CFR 301-11.1 to 301-11.23 (per diem and subsistence; US federal work), pinned in manage-agents reviews/spare/statute-corpus/batch…
 - [usecases/github_sponsors/](usecases__github_sponsors.md) — 9 modules — Row statute-corpus-github-sponsors-developer-1125 (manage-agents reviews/spare/statute-corpus/batch5/github-sponsors-developer/).
+- [usecases/gitlab_expenses/](usecases__gitlab_expenses.md) — 7 modules — GitLab handbook "Global Travel and Expense Policy", s.4.1 Travel related expenses (CC BY-SA 4.0), pinned in manage-agents reviews/spare/statute-corpus/batch4/g…
 - [usecases/gitlab_relocation/](usecases__gitlab_relocation.md) — 9 modules — GitLab handbook "Relocation / Address Change" (CC BY-SA 4.0, page commit 03f49b80), pinned in manage-agents reviews/spare/statute-corpus/batch5/gitlab-relocati…
+- [usecases/gitlab_us_benefits/](usecases__gitlab_us_benefits.md) — 9 modules — GitLab handbook "GitLab Inc (US) Benefits" (CC BY-SA 4.0, page commit 747fa3f6), pinned in manage-agents reviews/spare/statute-corpus/batch5/gitlab-us-benefits…
+- [usecases/hmo/](usecases__hmo.md) — 10 modules — Row statute-corpus-hmo (manage-agents reviews/spare/statute-corpus/SELECTION.md (b)); author, translator and encoder: dri-statute-corpus-hmo-1123 (Opus 5.5).
 - [usecases/math-mini-paper/](usecases__math-mini-paper.md) — 5 modules — -
 - [usecases/news-article/](usecases__news-article.md) — 1 modules — -
 - [usecases/openai-preparedness/](usecases__openai-preparedness.md) — 9 modules — This case records a VE translation of the *Preparedness Framework*, version 2, and VE's answers to its frozen key.
 - [usecases/pawhp/](usecases__pawhp.md) — 12 modules — Row spare-second-statute-build (manage-agents reviews/SPARE-CAPACITY-TRACK-20261123.md, statute corpus).
+- [usecases/pensions_ae/](usecases__pensions_ae.md) — 10 modules — Row statute-corpus-pensions-auto-enrolment (manage-agents reviews/spare/statute-corpus/batch4/pensions-auto-enrolment).
+- [usecases/posthog_leave/](usecases__posthog_leave.md) — 9 modules — Row statute-corpus-posthog-leave (manage-agents reviews/spare/statute-corpus/batch4/posthog-leave).
 - [usecases/question-answering/](usecases__question-answering.md) — 2 modules — -
 - [usecases/safety-framework/](usecases__safety-framework.md) — 10 modules — This case translates a published safety framework into VE: Google DeepMind's *Frontier Safety Framework*, version 3.1, published on 17 April 2026.
 - [usecases/totting_up/](usecases__totting_up.md) — 8 modules — Row statute-corpus-totting-up (manage-agents reviews/SPARE-CAPACITY-TRACK-20261123.md, statute corpus).
 - [usecases/uc_award/](usecases__uc_award.md) — 9 modules — WRA 2012 s.8 + UC Regulations 2013 regs 3(2)-(6), 4, 22, 24, 36 (2026-27 amounts), translated in one pass with today's language (translation.py), written from …
 - [usecases/udhr-pilot/](usecases__udhr-pilot.md) — 5 modules — -
-- [ve/](ve.md) — 85 modules — VE v0 experimental language, finite semantics and checked argument API.
+- [usecases/ved_first_year/](usecases__ved_first_year.md) — 15 modules — Row statute-corpus-ved-first-year (manage-agents reviews/SPARE-CAPACITY-TRACK-20261123.md, statute corpus).
+- [usecases/wmf_nonpublic_access/](usecases__wmf_nonpublic_access.md) — 8 modules — Row statute-corpus-wmf-nonpublic-access (manage-agents reviews/spare/statute-corpus/batch4/wmf-nonpublic-access).
+- [ve/](ve.md) — 86 modules — VE v0 experimental language, finite semantics and checked argument API.
 - [ve/adapters/](ve__adapters.md) — 6 modules — Audited statement-layer and data adapters.
 - [ve/assist/](ve__assist.md) — 17 modules — ``ve assist``: interactive, sentence-level assisted formalisation.
 - [ve/backends/](ve__backends.md) — 16 modules — Checker backends (docs/spec/SEMANTICS-MIGRATION-PLAN.md, stages 1 and 2).
 - [ve/document/](ve__document.md) — 10 modules — ve-document@1: byte-partitioned source, reviewed metadata and P0 admission.
 - [ve/english_grammar/](ve__english_grammar.md) — 1 modules — The data of English in Lean that Python produces or names (docs/spec/english-lean-s2.md 2.9, 2.10).
-- [ve/lexicon/](ve__lexicon.md) — 1 modules — Advisory lexical evidence for proposals only; never used by the parser.
+- [ve/lexicon/](ve__lexicon.md) — 1 modules — Advisory lexical evidence for proposals and for `ve read`'s untrusted vocabulary deriver (ve/plain_read.py); never used by the parser: a derived vocabulary is …
 - [ve/readings_verdicts/](ve__readings_verdicts.md) — 6 modules — S2a's verdicts across readings (docs/spec/composition-s2.md 4.5, 4.6, 5, 6, 8.6).
 - [ve/senses/](ve__senses.md) — 2 modules — Sense pack transport and review provenance.
 - [ve/surface/](ve__surface.md) — 15 modules — Registry of VE surface constructs.

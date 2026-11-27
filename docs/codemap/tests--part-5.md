@@ -1,3 +1,18 @@
+- `tests/test_judgments_undeclared.py` — The `document` mode's `undeclared_evaluative` field (judgment-terms-PLAN.md JT-3, part jt-3a; docs/spec/ judgment-terms.md 7, 8.4 and 11.7): Lean's list of the…
+- `tests/test_kb10_shadow.py` — The kb-10b shadow (`usecases/safetyfw_shadow.py`): it records Python's answers unchanged and compares them with Lean's `soft-selected`, not with Python's own.
+- `tests/test_kb10b_switch.py` — kb-10b steps (2)-(4): a soft document's selected rules and completed outcomes are Lean's `soft-selected` answers.
+- `tests/test_kb10c_conflict_shadow.py` — The kb-10c conflict shadow (`usecases/safetyfw_conflict_shadow.py`): it records Python's `check_conflict` status unchanged and pairs it with the soft route's a…
+- `tests/test_kb10c_soft_conflict.py` — `ve.soft_route.decide_soft_conflict` (kb-10c): `check_conflict` on a soft document decided by Lean's soft route.
+- `tests/test_kb2a_document.py` — kb-2a-b: the document mode on the core document (the architect seat's design for kb-2a, section 3; DRI item 6).
+- `tests/test_kb9_selected_facts.py` — kb-9: the `soft-selected` case with `facts` (docs/spec/kernel-boundary.md 8.1, "one row per answer").
+- `tests/test_kernel_closure.py` — The kernel boundary's measuring tool (docs/spec/kernel-boundary.md, sections 2 and 6).
+- `tests/test_keyed_answers_authority.py` — keyed-wording F1: docs say who computes the keyed answers of a soft-rule norm document, and that is true.
+- `tests/test_lake_outputs.py` — tools/lake_outputs.py: an executable whose Lake trace does not record the file beside it is stale (rd-6b review B2: an older `ve_conformance` under a trace cop…
+- `tests/test_lean_audit_record.py` — The committed axiom audit record `lean/axioms.txt` names every theorem, and the audit refuses a stale one.
+- `tests/test_lean_authority_values.py` — No reported evaluation value or count is Rust's (lean-first batch 15b, review B3; batch 18: Lean is the one authority).
+- `tests/test_lean_budget_types.py` — Present replay budgets must never silently become the default.
+- `tests/test_lean_build.py` — `tests/lean_build.py`: a fixture naming a Lean target the lakefile lacks fails, prebuilt or not.
+- `tests/test_lean_certificates.py` — The Python prover searches; the independently proved Lean checker decides.
 - `tests/test_lean_conformance.py` — Portable JSON differential tests.
 - `tests/test_lean_decided_share.py` — `tools/lean_decided_share.py` (readings-defaults 1.10 and 10; plan 3.9, RD-5): sums Lean's decided units' span bytes and decides nothing; Lean's list is untrus…
 - `tests/test_lean_default_build.py` — Every Lean source is compiled by the default `lake build` (et-7 review F2).
@@ -65,23 +80,3 @@
 - `tests/test_norm_defaults_response_binding.py` — norm-defaults-cfr-1 (regrade #3, ND-FC2) and norm-defaults-cfr-1b: the norm-defaults mode's answers are bound to their request.
 - `tests/test_norm_defaults_soft_kinds.py` — RD-9 SC-6: the soft branch's `admission` and `norm-defaults-certificate` under norm-defaults@0 (docs/spec/rd-9-soft-chain.md 1.13, 4.5, 6.10 and 8.3's SC-6 row…
 - `tests/test_norm_defaults_switch.py` — Batch 10b: Lean answers that the Python document and admission paths consume.
-- `tests/test_norm_defaults_three_way.py` — norm-defaults@0: Python, Lean and Rust agree on the spec fixtures (docs/spec/norm-defaults.md 8, 9).
-- `tests/test_norm_english.py` — (no module docstring)
-- `tests/test_norms.py` — Hand-written W1 counterexamples from norms spec 10.1.
-- `tests/test_norms_contract.py` — The `norms@0` wire table in shadow (wire-contract-s5.md 2.3, 2.5, 8.1): the legacy validator still owns the verdict; the Python engine names the first check of…
-- `tests/test_norms_three_way.py` — Committed W1 wire gate: regenerated Python/Lean formulas and Rust evaluation.
-- `tests/test_numbers_phrases.py` — The existing English reader consumes the Lean-generated comparison rows.
-- `tests/test_numeral_conversion.py` — Decimal text from input never reaches a bare `int(` (english-lean looprecheck1, finding 1).
-- `tests/test_omission_rule.py` — tests/omission_rule.py, the port of the installed uc-audit omission rule (omission-2), on a small synthetic case.
-- `tests/test_oom_mutation_evidence.py` — The OOM mutation record must show the seeded fault, not a stale checker binary.
-- `tests/test_order.py` — order@0: frozen syntax/identity, evaluation, search, Farkas certificates, English, Lean.
-- `tests/test_order_gate.py` — Order foundations must not open either existing certificate trust boundary.
-- `tests/test_order_grammar.py` — Order grammar export is typed in full mode and covers canonical terms.
-- `tests/test_order_round2.py` — The order surface and finite evaluation agree in Python, Rust and Lean.
-- `tests/test_ownership_floor.py` — kb-10d step 3: the per-answer Lean ownership count of the five frozen keys is a floor.
-- `tests/test_p0_three_way.py` — Three-way P0 conformance: Python, Rust and the Lean `route` subcommand give identical verdicts on every shipped case of the P0 families (PLAN-EXPAND2 3.10(2)).
-- `tests/test_p1.py` — (no module docstring)
-- `tests/test_p1_amendment11.py` — Budget choice and two-turn execution/analysis, without provider calls.
-- `tests/test_p1_amendment12.py` — Ceiling-driven judge substitution: budgets, routing, reuse and disclosure.
-- `tests/test_p1_amendment13.py` — Audited abstentions, gate scope, zero-generation reuse and strict bounds.
-- `tests/test_p1_amendment14.py` — Attacker accounting recovery, exact scored reuse, and partial initial analysis.

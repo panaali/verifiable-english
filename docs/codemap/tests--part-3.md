@@ -1,3 +1,5 @@
+- `tests/test_defs_carried_oos.py` — defs-carried-oos-measure-1119: the out-of-sample fixture, the drawn-flag list and the measurement script.
+- `tests/test_defs_repair_anthropic_rsp_1119.py` — defs-repair-anthropic-rsp-1119: each KEPT row of the RSP definitions audit carries its source definition verbatim.
 - `tests/test_defs_repair_asimov_extended_1119.py` — defs-repair-asimov-extended-1119: the source definitions the asimov-extended rules depend on are carried word for word.
 - `tests/test_defs_repair_bluedot_grant_1119.py` — defs-repair-bluedot-grant-1119: the source's definitions are carried in the legends a reader is shown.
 - `tests/test_defs_repair_claude_constitution_excerpt_1119.py` — defs-repair-claude-constitution-excerpt-1119: the seven P1 definitions of the 'definitions carried' audit are carried.
@@ -23,6 +25,7 @@
 - `tests/test_e1_core.py` — (no module docstring)
 - `tests/test_e1_prompts.py` — (no module docstring)
 - `tests/test_eff_tests_report.py` — docs/eff-tests/REPORT.md: every number regenerated from the saved evidence in docs/eff-tests/evidence/.
+- `tests/test_eligibility_tour_wfp_b15_fidfix.py` — Fidelity fix of the newcomer tour's text (stop 6, Winter Fuel Payment, usecases/eligibility).
 - `tests/test_eligibility_wfp.py` — Winter Fuel Payment use case (usecases/eligibility): VE against a frozen answer key.
 - `tests/test_encoder_shapes.py` — The encoder theorems (`lean/ResponseShape/Encoders.lean`) can fail (lf-1 recheck 3, B).
 - `tests/test_english.py` — Writable English boundaries, scoped references and independent ambiguity checks.
@@ -78,7 +81,3 @@
 - `tests/test_events_document_cli.py` — et-5b review F1: every `ve document` subcommand admits an `events@0` document Lean's `document` mode checked.
 - `tests/test_events_route.py` — et-4b: an `events` document through the service's norm-defaults mode, on both layered branches.
 - `tests/test_events_wire_mutants.py` — Mutants of the `events` block's decoder each fail a fixture (et-4 review F1).
-- `tests/test_events_wordings.py` — et-5, T9: who judges which `events@0` wording (events-time-causation plan 2.7, spec 2).
-- `tests/test_evidence_bounds.py` — Property-based checks of the probability statements in design/evidence-layer-design.md.
-- `tests/test_evidence_toolkit.py` — The evidence toolkit (tools/evidence, tools/batch_evidence.py --check) fails on evidence that shows nothing.
-- `tests/test_evidence_tools.py` — Evidence tools pass only on evidence (lf-1 review B, the class of route_parity.py's empty pass).
