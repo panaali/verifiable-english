@@ -148,9 +148,9 @@ Regenerated on every merge to main; on a branch it may lag that branch's own cha
 - [tests/ part 5](tests--part-5.md) — 82 modules — -
 - [tests/ part 6](tests--part-6.md) — 86 modules — -
 - [tests/ part 7](tests--part-7.md) — 79 modules — -
-- [tests/ part 8](tests--part-8.md) — 81 modules — -
-- [tests/ part 9](tests--part-9.md) — 86 modules — -
-- [tests/ part 10](tests--part-10.md) — 14 modules — -
+- [tests/ part 8](tests--part-8.md) — 80 modules — -
+- [tests/ part 9](tests--part-9.md) — 87 modules — -
+- [tests/ part 10](tests--part-10.md) — 19 modules — -
 - [tests/fixtures/](tests__fixtures.md) — 3 modules — -
 - [tests/frozen_speech/](tests__frozen_speech.md) — 4 modules — Frozen pre-switch speech oracle.
 - [tools/ part 1](tools--part-1.md) — 94 modules — -
@@ -202,3 +202,5 @@ Regenerated on every merge to main; on a branch it may lag that branch's own cha
 - [ve/surface/](ve__surface.md) — 15 modules — Registry of VE surface constructs.
 - [ve/wire_contract/](ve__wire_contract.md) — 2 modules — Diagnostic wire tables.
 - [ve_experiments/](ve_experiments.md) — 34 modules — -
+- [ve_webapp/](ve_webapp.md) — 9 modules — Authenticated web workspace for the experimental VE library.
+- [webapp/](webapp.md) — 4 modules — A locally served, authenticated web app using the existing `ve` library.

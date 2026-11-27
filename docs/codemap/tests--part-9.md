@@ -1,3 +1,5 @@
+- `tests/test_softnorms_public_contract.py` — The public soft-source rejection boundary of wire-contract-s4.md item 1.
+- `tests/test_source_words.py` — The source-word table and every boundary fixture are checked by Lean.
 - `tests/test_spare_ages_cutoffs.py` — spare-ages-cutoffs: bridges B2 and B3 read from the guide's birth-date cut-offs (W1-W7).
 - `tests/test_spare_ages_dates.py` — spare-ages-dates: pensionable age, the 80th birthday and the qualifying week worked out from the source text.
 - `tests/test_speech_acts.py` — Deterministic experimental speech-act core fixtures (no trusted route).
@@ -79,8 +81,7 @@
 - `tests/test_w6a_review_regressions.py` — Regressions for the W6a review findings, each generalized to its class.
 - `tests/test_w6a_route_limits.py` — W6a limits directive on the `route` subcommand: nothing runs unmetered.
 - `tests/test_w6b_gates.py` — Baseline route rejects integer-quantifier W6b syntax before evidence.
+- `tests/test_webapp.py` — Security boundary and library integration tests: no real model calls.
+- `tests/test_webapp_asimov.py` — The web app's Asimov section: every verdict shown is VE's, re-run here.
 - `tests/test_webapp_commands_env.py` — CI-8 (iv): `usecases/webapp-commands/environment.json` is Lean's print of `VE.Commands.Examples.E_web` and its lexicon, written only by `tools/webapp_commands_…
-- `tests/test_wire_contract_corpus.py` — Hand-derived format-1 cases from wire-contract.md section 8.1.
-- `tests/test_wire_contract_engine.py` — Independent cases for the format-1 diagnostic interpreter.
-- `tests/test_wire_contract_faults.py` — The fault catalogue and the oracle of the soft-norms gate (wire-contract.md 8.3), checked without Lean.
-- `tests/test_wire_contract_generator.py` — Selection and oracle rules are independent of any profile catalogue.
+- `tests/test_webapp_copy.py` — Reproducible, no-server copy measurement of the shipped web application.

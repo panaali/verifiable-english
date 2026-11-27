@@ -1,3 +1,7 @@
+- `tests/test_wire_contract_corpus.py` — Hand-derived format-1 cases from wire-contract.md section 8.1.
+- `tests/test_wire_contract_engine.py` — Independent cases for the format-1 diagnostic interpreter.
+- `tests/test_wire_contract_faults.py` — The fault catalogue and the oracle of the soft-norms gate (wire-contract.md 8.3), checked without Lean.
+- `tests/test_wire_contract_generator.py` — Selection and oracle rules are independent of any profile catalogue.
 - `tests/test_wire_contract_lean.py` — The Lean wire contract engine (service mode `diagnose`) on the engine corpus of docs/spec/wire-contract.md 8.1.
 - `tests/test_wire_contract_lint.py` — The tooling fixtures of docs/spec/wire-contract.md 8.2 (L1 to L13 and L15; L14 is in tests/test_wire_contract_lean.py), and the lint rules the wire review foun…
 - `tests/test_wire_contract_precondition.py` — Ground the S3-pre inherited-profile discrepancy with a reachable case.
@@ -11,4 +15,5 @@
 - `tests/test_wmf_nonpublic_access_latent.py` — WMF Access to Nonpublic Personal Data Policy (usecases/wmf_nonpublic_access): two latent departures behind correct answers, fixed in the rule (rows statute-lat…
 - `tests/test_words.py` — F2 (qa-q2 review): one owner of situation and point wording (plan Q2.4).
 - `tests/usecase_scope.py` — Load a use case's script with its own sibling modules, apart from every other use case's.
+- `tests/webapp_support.py` — What the editor's tests need beyond the locked environment: its web server (fastapi) and node.
 - `tests/wire_contract_l8.lean` — L8 of docs/spec/wire-contract-s5.md 8.6, over the corpus: the syntax walk of `VE.WireContract.Hooks.Norms` (`synFormula`) and `Norms.Wire.budgetFormula`, on ev…

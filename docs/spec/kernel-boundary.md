@@ -91,8 +91,8 @@ python3 tools/kernel_closure.py --out docs/kernel/closure-baseline.json
 | normDefaults | candidate | 7 | 5,717 | 659 | 6,372 |
 | risk | candidate | 8 | 5,406 | 2,504 | 7,897 |
 | readingsRoute | candidate | 8 | 9,397 | 14,976 | 24,313 |
-| discourse | candidate | 6 | 36,426 | 11 | 36,432 |
-| document | candidate | 9 | 35,509 | 900 | 36,402 |
+| discourse | candidate | 6 | 36,437 | 11 | 36,443 |
+| document | candidate | 9 | 35,520 | 900 | 36,413 |
 
 All (M), saved in `docs/kernel/closure-baseline.json`; KB-1 regenerated it on main `35a9ba135f` (the
 candidate rows moved with main's code, the kernel rows did not). kb-4a regenerated it with the acts hook: `normsActs` is the norms mode's `acts@0` cases
