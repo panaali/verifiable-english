@@ -263,5 +263,5 @@
   "# writer output sha256 9e8451a97d5ed159850e44da841174ad70e4e4f85d63b1d0f7a4451d872c493f (writer-uc-award-fix1-out.txt)",
   "# fix round 1 (same writer session, resumed): answers to the checker's findings (TABLE-CHECK.md): B1 reading B's row 17 change withdrawn (HIGH: a third reading); B1 now differs only on the work-allowance table row; B2 unchanged"
  ],
- "table_sha256": "b0781531d1e84a93a59c46d78dcfd0cddf6f071cfc47ae2071351193e62cdfc7"
+ "table_sha256": "3ebbb49857d4d4225a9c599775755c5e77261fcb982b00bd3d09e22e3f1311a2"
 }

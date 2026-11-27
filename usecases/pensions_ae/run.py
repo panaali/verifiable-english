@@ -26,6 +26,7 @@ import json
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from fractions import Fraction
 from pathlib import Path
 
@@ -42,17 +43,30 @@ import ve.units as _VU  # noqa: E402
 # Search side only: Lean's per-statement admission answer (pure in the environment and the statement) is memoised for the
 # certificate SEARCH, which asks it again for every premise of every attempt (a 61-day window asks it ~10,000 times). The
 # final replay of every step certificate and the admission of every answer document (lean() below) are not memoised.
-_CQ, _CQ_ORIG = {}, _VU._checked_quantity
+# The memo is installed only while run_case searches (_search_memo) and the original is put back after: importing this
+# script must not change ve.units for anything else in the process (a test run imports it next to ve.units' own tests).
+_CQ = {}
 
 
-def _checked_quantity_memo(env, payload):
-    kk = (env.environment_id, json.dumps(payload, sort_keys=True, separators=(",", ":")))
-    if kk not in _CQ:
-        _CQ[kk] = _CQ_ORIG(env, payload)
-    return _CQ[kk]
+@contextmanager
+def _search_memo():
+    original = _VU._checked_quantity
+    if getattr(original, "_pensions_ae_memo", False):  # already inside a search (run_case within _case_task)
+        yield
+        return
 
+    def memo(env, payload):
+        kk = (env.environment_id, json.dumps(payload, sort_keys=True, separators=(",", ":")))
+        if kk not in _CQ:
+            _CQ[kk] = original(env, payload)
+        return _CQ[kk]
 
-_VU._checked_quantity = _checked_quantity_memo
+    memo._pensions_ae_memo = True
+    _VU._checked_quantity = memo
+    try:
+        yield
+    finally:
+        _VU._checked_quantity = original
 
 ASKED_BASES = ("earn", "x12", "qe", "ps", "aeday")
 SENTINEL = {T.GBP: ["decimal", T.GBP, "-0.01"], T.DAY: ["date", "9999-12-31"]}
@@ -515,6 +529,11 @@ def unit_map(ctx):
 
 
 def run_case(case, mutant=None, prover=None):
+    with _search_memo():
+        return _run_case(case, mutant, prover)
+
+
+def _run_case(case, mutant=None, prover=None):
     import encode as E
     ctx = E.ctx_of(case)
     env_raw = T.environment(ctx)
@@ -534,6 +553,11 @@ def run_case(case, mutant=None, prover=None):
 
 def _case_task(case):
     """One case's record, its Lean cases (step certificates and answer documents) and environment id."""
+    with _search_memo():  # check_constraints below searches too
+        return _case_task_searched(case)
+
+
+def _case_task_searched(case):
     answers, targets, staged, rules, facts, env_raw = run_case(case)
     rec = {"id": case["id"], "staged": answers, "rules": len(rules), "facts": len(facts),
            "constraints": staged.check_constraints(),

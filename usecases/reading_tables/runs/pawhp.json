@@ -349,5 +349,5 @@
   "# writer output sha256 2787ce9b7b939b4462f5ab01d3f826d47b59b18c141165e0e504545972033065 (writer-pawhp-out.txt)",
   "# law line: 'conditions' added by the builder after the code review (finding 10): a 'not asked' (N/A) answer counts only when the question it depends on is decided under the same reading; no reading content changed"
  ],
- "table_sha256": "ea2b155a125dc4d9f208634a3cac7b4bebc90bd243304f4212316d4ad6eb4e96"
+ "table_sha256": "7ae95ce06059f1e364cb6325de741cdcbbe5f28ea9fced93e199e7b7867f87bc"
 }

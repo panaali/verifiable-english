@@ -264,5 +264,5 @@
   "# fix round 1 (same writer session, resumed): answers to the checker's findings (TABLE-CHECK.md): B1 reading B's row 17 change withdrawn (HIGH: a third reading); B1 now differs only on the work-allowance table row; B2 unchanged",
   "# fix (row fambig-uc-b2-party, dri-fambig-gaps-1125, 2026-11-25): B2 reading B's added route on rows 4 and 6 now also needs not_earlier_party(anchor, person), reg. 3(4)'s 'the person who is not a party to the earlier marriage' (gate-3 source check finding 1; the atom is unit 7 of usecases/uc_award/translation.py); the reading's name is unchanged"
  ],
- "table_sha256": "667b069bda0e03addb009af27eda3f3821eb56da6531017728ef06a9ec2b5b0a"
+ "table_sha256": "c1128f4c40df5fc03b08dae3568b793f90d4c1e29ba202395840b480d656fcf8"
 }

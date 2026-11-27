@@ -179,3 +179,23 @@ bluedot A/B answers tool (`ab_answers.py`, main against this tree: same answers)
 | `usecases/bluedot-grant/source.md` | `a9fa225acce6` | `8c443dfe915a` | `tests/data/defs_carried/known_cases.json` (blob), `tests/test_bluedot_grant.py` (sha256), `usecases/bluedot-grant/README.md` (sha256); length 7,619 -> 7,570 bytes: `tests/test_bluedot_grant.py` length and coverage literals and the README's coverage table updated |
 
 **Class C (the CI workflow file)** and the files that fit neither class are in `classes.md`.
+
+## After-release content added after the scrub (ar-nightly-red-fix-1127, 2026-11-27)
+
+The after-release branch merged main's privacy work after it had added content of its own (feature C reading tables,
+cross-family encoder notes), which the scrub never saw. The same reviewed map (`docs/infra/relb-privacy-paths-1126/apply_privacy_map.py`,
+no new rule; skipping the held files) changed exactly 19 files there: account handles in provenance comments became
+`claude-worker-account-<n>` and one home path became `<home>`. No reading, answer, check verdict or finding changed. Five
+of the files are reading tables whose sha256 other files pin; every pin of each old digest (64 and 12 hex digits) now
+cites the new one, and no old digest is left in the tree. Old and new sha256, 12 hex digits:
+
+| path | old sha256 | new sha256 | pins updated |
+|---|---|---|---|
+| `tests/fixtures/reading_compare/uc-award-843bed8223/uc-award.tsv` | `b0781531d1e8` | `3ebbb49857d4` | its `runs/uc-award.json`; `usecases/reading_tables/CHECKS.tsv`, `FINDINGS.tsv`, `match/g1.txt`, `match/g2.txt` |
+| `usecases/reading_tables/faa-medical.tsv` | `555b5fd4f873` | `0f474b0e0823` | `runs/faa-medical.json`, `CHECKS.tsv`, `match/g1.txt`, `match/g2.txt` |
+| `usecases/reading_tables/pawhp.tsv` | `ea2b155a125d` | `7ae95ce06059` | `runs/pawhp.json`, `CHECKS.tsv`, `FINDINGS.tsv`, `match/g1.txt`, `match/g2.txt` |
+| `usecases/reading_tables/tenant-fees.tsv` | `4cef6ded2466` | `8673b10f0d3e` | `runs/tenant-fees.json`, `CHECKS.tsv`, `FINDINGS.tsv`, `match/g1.txt`, `match/g2.txt` |
+| `usecases/reading_tables/uc-award.tsv` | `667b069bda0e` | `c1128f4c40df` | `runs/uc-award.json`, `CHECKS.tsv`, `FINDINGS.tsv`, `match/g1.txt`, `match/g2.txt` |
+
+A source check or match grade recorded against an old digest was made on the same table before this redaction (the
+tables differ from it only in a provenance comment line).

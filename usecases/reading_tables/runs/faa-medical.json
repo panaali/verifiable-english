@@ -134,5 +134,5 @@
   "# fix round 1 (same writer session, resumed): answer to the checker's finding 1 (TABLE-CHECK.md): reading B's new row limited to sport flights under 61.113(i)",
   "# law line: 'conditions' (Q3 depends on Q2) added by the builder after the code review (finding 10); no reading content"
  ],
- "table_sha256": "555b5fd4f8738d176ce5ecbc867ded7c4d43f756160147fa8d9512bc26a3ee28"
+ "table_sha256": "0f474b0e0823ce20aa0fbe7a9b2079edc740da411d88aa02fa4c8ed26dc60a0d"
 }

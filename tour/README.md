@@ -263,7 +263,7 @@ September 2026, lives alone, gets only the State Pension, and has a total income
 sh tour/stops/06-checker.sh
 ```
 
-**What you should see.** The full output is long (374 lines: it quotes every clause), so this page shows its start,
+**What you should see.** The full output is long (380 lines: it quotes every clause), so this page shows its start,
 the start of the assumptions, and the last line of each of the four answers:
 
 <!-- output 06-checker -->
@@ -310,7 +310,7 @@ Lean check: this answer rests on 18 proof steps; 18 of 18 proof steps accepted b
 Lean check: this answer rests on 19 proof steps; 19 of 19 proof steps accepted by Lean; the answer was checked by Lean and accepted.
 ...
 Lean check: this answer rests on 21 proof steps; 21 of 21 proof steps accepted by Lean; the answer was checked by Lean and accepted.
-... (374 lines in all: tour/expected/06-checker.txt)
+... (380 lines in all: tour/expected/06-checker.txt)
 ```
 <!-- /output -->
 
