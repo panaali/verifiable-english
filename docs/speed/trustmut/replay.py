@@ -28,18 +28,18 @@ ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = Path(__file__).resolve().parent / "evidence"
 # (finding, the HEAD its review checked, the base, {file under lean/: the lines the review names})
 FINDINGS = [
-    ("pk-1 F1", "6b58a0ff7911008227fe14f9ea4bfd7b8d80ea37", "93131f967bb3ad87674c214b19347986f33c79b2",
+    ("pk-1 F1", "ecf23c4d5f7493a6ec31a4f054e5bb4a840e9d27", "c890ada00430e326e02f013454dc386abb14fd79",
      {"VE/NormDefaults/Packs.lean": [75, 421, 422, 423]}),
-    ("qt-a1 F1", "b20a8e306c88e4f3d143e12ca08a1db56e1204f9", "c7fc6acace33d5c23616d99249672b666a5ae875",
+    ("qt-a1 F1", "799d1b9f952e2fcea3cd248cb143549d3766124a", "a16b6eb580722e413e9d378100b11a39093fa17a",
      {"VE/Cardinality/Semantics.lean": [14, 16, 24, 26, 32, 33, 34, 52, 55, 56, 57, 58],
       "VE/Cardinality/Syntax.lean": [70, 86, 88, 91]}),
-    ("ap-2 F1", "584ac3bb36a3909d1307239af5d07a7ca3323d71", "c2b1a7d442b492934580cc2db099fe6ac27eef92",
+    ("ap-2 F1", "5455e7b165cd7445a99e6ef3dc84fef7cdc67e28", "ff0ac0238899078639464b142b107f1313d22183",
      {"VE/Acts/Syntax.lean": [66, 80, 86, 92, 101, 117, 119], "VE/Acts/Read.lean": [19]}),
-    ("ap-2 F7", "e13a4e413574b68e88446043e873661114182ab2", "c2b1a7d442b492934580cc2db099fe6ac27eef92",
+    ("ap-2 F7", "4734b4fce47e320abf232deaddcdfb430aa2ca8b", "ff0ac0238899078639464b142b107f1313d22183",
      {"VE/Acts/Syntax.lean": [83, 92, 96, 113, 114, 119]}),
-    ("ap-2 F10", "3d1085285cb224c97333ac82bc255c469a060458", "c2b1a7d442b492934580cc2db099fe6ac27eef92",
+    ("ap-2 F10", "76659ec5a4e666ee97ace72692728f4ecb50fd95", "ff0ac0238899078639464b142b107f1313d22183",
      {"VE/Acts/Syntax.lean": [78, 79]}),
-    ("ap-2 F11", "aa2fd56e3e335b5c8926a97d729d5da022754513", "c2b1a7d442b492934580cc2db099fe6ac27eef92",
+    ("ap-2 F11", "56e085e718d4d0168e2136bf6df8e5e3f4fe97b5", "ff0ac0238899078639464b142b107f1313d22183",
      {"VE/Acts/Syntax.lean": [88, 89, 121, 122]}),
 ]
 BUDGET = 1200  # step 1: each replay takes at most 20 minutes

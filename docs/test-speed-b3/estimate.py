@@ -30,20 +30,20 @@ OUTPUT = Path(__file__).resolve().parent / "evidence/estimate.json"
 # (loop, P = the commit the round before rechecked, H = the commit this round rechecked), from
 # manage-agents/gate-records.jsonl on 2026-10-14: the 14 newest pairs with P an ancestor of H, 1 to 5 steps apart.
 PAIRS = (
-    ("lf-14b", "83d9478656fa024d5b427958ce7ff3308d11a0d4", "5253536de1670002a9d23ae0da64e2a9fbd802ce"),
-    ("qa-q2b", "02f64efdacc40a244630c7bf4e7a0a8cc9218011", "f63522bef4ca24229fe3ec7da09cc29f200d2b31"),
-    ("runner-portability", "41dea64a56c5005a7ba6d4613092c29369b8bc4c", "47a3a39bb9e89f6291db74cff6d7b8c3c96a7ea1"),
-    ("runner-portability", "47a3a39bb9e89f6291db74cff6d7b8c3c96a7ea1", "ede39f762c4110c8e9f68a60e1060ec74c41f45b"),
-    ("rd-9b", "b7cf02545f149f3940c8d31131de49f8f42b74af", "9e7f114e69cbcf82430acec5c486741925dfac67"),
-    ("rd-9b", "9e7f114e69cbcf82430acec5c486741925dfac67", "fbb81599cb13e31938fca63b0f4b471f43611a1d"),
-    ("lf-16e", "db5f419e1a9616198b91be94cc16ad65bd989307", "382fe5c6f2bade4f2d09491289bafc11796ddf0b"),
-    ("lf-14d", "801808c1fc61c804108467d2a51a762b4eeeb47e", "505a09ab72b8a15ecd1a6430193a0724dfc0a7fa"),
-    ("qa-q2c", "4d13c23db9eda82da0b6966696eac16b78686b81", "705b3c46fccf76b1b24932b51a5feeba2d21bedf"),
-    ("rd-9-c140740", "3aba4dc100528bac96f9b0b80a1b3a66f884c60b", "0a8432de53997ba0b095f2f384d984b2b965cd5b"),
-    ("lf-16e-c141121", "cb43ce7819144c803af65b150b498005f5a91a07", "cc880ffc47bb98c0611b2184e483be85f5028051"),
-    ("rd-9-c141336", "cb2db7c696d2c15dc87b5f1906d5616b2d7696e4", "362b17c8ec66f94bd2d2a143257b23a93d17f9a3"),
-    ("ts-B2", "0dd694dab33a5764701df57f8cc795de9a127fc5", "bed47b05894dfb95cb04e9ed1f5507005539ca2a"),
-    ("arch-AR-4-c142031", "4d834a58e4c4c65defecd9780e9ab9e0b42f6572", "0fd93cc404cb40eb1522719999b8d0815b03118e"),
+    ("lf-14b", "67bdc2bf5211a7120697f7e473b248747dae4c0a", "06a0cabc3df7e2bee7b73f64cc54ae55e22a4f82"),
+    ("qa-q2b", "2d6eac72cd9227ff3b40a9aff7b2a6e615acc243", "53287fec7a6ce3fdd3a8c0d553d7e00998a301e2"),
+    ("runner-portability", "fdcc61acc1484cfe597b56eb1c571f11405a6820", "de7f07daa3717ecc52d7b4d9666f36c0130fb8cc"),
+    ("runner-portability", "de7f07daa3717ecc52d7b4d9666f36c0130fb8cc", "ede39f762c4110c8e9f68a60e1060ec74c41f45b"),
+    ("rd-9b", "52215b09b2f13ffdb1652a51dc4a6aaf1dab0462", "78e0c37c54cb3e43e677f5898aeaec9904382069"),
+    ("rd-9b", "78e0c37c54cb3e43e677f5898aeaec9904382069", "6d925eaa49b2665ad2e0f198a8262f61dfff81bd"),
+    ("lf-16e", "fde2ef113869f5ad48edb550db7222fe47b75955", "a244f08379c7d6938353db62e5753ccbd06d5a6d"),
+    ("lf-14d", "be0145f2a7884d82029ef959675d088881340cd2", "e598595ca032ed119f2776065e9408204c7e0db0"),
+    ("qa-q2c", "5381b6a45bb8154a9f7c05963d034094a0b5ae57", "9c544e5a9427789c5cde00639af84b61c24526f4"),
+    ("rd-9-c140740", "3c6d654fcd1f60f76dff6074051305699a13ba4b", "3b1c6bfc15978dbea5eb742be18beb00fdc906a9"),
+    ("lf-16e-c141121", "a94d330cfc2c89c8d024fb31d80d095791bcf0af", "5d3fc69db3e2b1eca67c97dbd4bbac760e95727d"),
+    ("rd-9-c141336", "ceaab1c488ae941923bfd54cafc21e3dcbb0dd34", "c93fd3e3590ade5d72c1269ea3731f05af1cfef6"),
+    ("ts-B2", "c6dd1507cdbe075e7808e2ca7ad7917c5aac8d2e", "ac3b22bdcac63e5ab66f837460d0d447466e6a74"),
+    ("arch-AR-4-c142031", "66415282ad13f3cb3b83daf6d69ecf1cde74a40e", "43909cfb6a467a1d657539183b402c15a19a3a00"),
 )
 
 

@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-BASE = "49f1682dcb7e4aa304a86a3c8c6e240d1ff7752f"
+BASE = "ffb9fb843001cdd050929159ace5d0180d410ad3"
 PARTIES = ("operator", "user")
 BODY = "Every state must protect each person."
 VARIANTS = ["", " ()", " (exception to rule 1)", " (exception to rules 1)",

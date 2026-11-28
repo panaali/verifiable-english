@@ -31,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import defs_carried as dc  # noqa: E402
 
-PIN = '3d6b459df40163909537f000b23fbf61c3bc0d48'   # 3d6b459df4, the audit's pin, as a full commit id
+PIN = '025e80377ae7d0292d7654ddf24e1727699369e9'   # 3d6b459df4, the audit's pin, as a full commit id
 # The 9 FSF/RSP repairs (F1-F3, F5-F9, R1), from tests/data/defs_carried/repair_pins.json: REPAIRS rows are (case id,
 # branch, document, tip, base, merge), where tip, base and merge are the commit ids the fixture records (labels only,
 # never given to git); REPAIR_TREES maps each id to the content-addressed (tip tree, base tree) the builder reads. A

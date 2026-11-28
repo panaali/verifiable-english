@@ -18,10 +18,10 @@ EVIDENCE = HERE / "evidence"
 RD6B_HEAD = "e1319b36477d9de8cb83b6df4b4d372186cb4b3d"
 MERGED_BASE = "f05474685f3df4313d0b264c32cf1cf673a17d97"
 RD6B_APPROVED = "6b66f08721003c390f9180ed84dfe911fe9869b6"  # the approved head merged into ve-integration by 8b9927f2
-RD6B_HEAD_TREE = "fa9d91739f275e25e145a51e3d5c7a2c6959ee21"
-MERGED_BASE_TREE = "2d650c94fbbca18f999e217291f4df2a74ac0457"
-RD6B_APPROVED_TREE = "0e1c8f389190731b1787fc32f491835c2f1f1517"
-BASE_MERGE_TREE = "e28dd3050ebfe97f7cee0e0d9fbeb82ca167eea7"
+RD6B_HEAD_TREE = "c0cec66ac8fe74fad02695742141acf036549cba"
+MERGED_BASE_TREE = "9672aa4bb01da7501d27cbab2df47c9a3c5f2df5"
+RD6B_APPROVED_TREE = "54d6af4f3056193cd4d81c6f6812900cc2e43263"
+BASE_MERGE_TREE = "238ac6472fbb3ca262f49624eeee2b14647ac3c1"
 
 
 # A seeded bug's file that later became a package (AR-16b split `ve/readings_verdicts.py` into `ve/readings_verdicts/`).

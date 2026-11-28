@@ -1,8 +1,8 @@
 pk-1 route-case differential, rebuilt base vs head (pk-1-cfr-1b)
-base 3cc70f557e988c08cca45827495f79749a3f001c (main before pk-1: first parent of pk-1's merge)
-head cb033316a7cb0476e856065e4047efe411bbe43d (pk-1's merge on main, cb033316a7)
+base 419341bf0df9801176c88420d479f51de33fa835 (main before pk-1: first parent of pk-1's merge)
+head 8b91bd8765549b6ac9e269eb33c3e43f885e4f3f (pk-1's merge on main, cb033316a7)
 base lean/ clean: 0 changes; head lean/ clean: 0 changes
-baseline manifest: 3cc70f557e988c08cca45827495f79749a3f001c
+baseline manifest: 419341bf0df9801176c88420d479f51de33fa835
 cases: docs/premise-packs/pk-1-cfr-1b/evidence/route_cases_norm_defaults.jsonl sha256 df47679e39b000328f0918aca414c8470b5000f67912c5ca6a6fbd3cb1a9d107 (the 33 ["norm-defaults", case] lines of tests/data/route-cases.jsonl at head)
 command 1 (in head): uv run python docs/premise-packs/pk-1-cfr-1b/evidence/route_case_sessions.py route_cases_norm_defaults.jsonl /tmp/pk1cfr1b/recorded
 route-case nd-01 id=layer swapped kind=admission sha256=a96134c7db2d

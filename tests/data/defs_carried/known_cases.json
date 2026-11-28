@@ -1,6 +1,6 @@
 {
  "about": "Known cases of the definitions-carried audit, one per (document, rule, term), built by tools/defs_carried_known.py; do not edit by hand. The 61 known findings are the 52 P1 rows and the 9 FSF/RSP repairs; the 20 P2 rows and the rowless UDHR D7 are included too.",
- "pin": "3d6b459df40163909537f000b23fbf61c3bc0d48",
+ "pin": "025e80377ae7d0292d7654ddf24e1727699369e9",
  "counts": {
   "rows": 72,
   "rows_P1": 52,
@@ -16,47 +16,47 @@
    "id": "F1",
    "branch": "feature/fsf-repair-f1-leveldefs-1119",
    "tip": "e09136236176238629c5cab0d59af83a70a85919",
-   "base": "d8758ce96837db7780caddb9f498e36fd7f511ba",
+   "base": "68ee0b40be52ad0565f7074818b8a0994db92f3e",
    "merge": null,
    "passages": 7
   },
   {
    "id": "F2",
    "branch": "feature/fsf-repair-f2-glossary-1119",
-   "tip": "74b5259fba1c4f393b495bab911e6a12c7cfdfd3",
-   "base": "f5553bc894cfc0de73b98581a853bbe59cb5aab1",
+   "tip": "70c2df9fa69cb47d2a4db9743cf316b1548daa66",
+   "base": "018586d5a5b884a5789d201c5d5f075f484bff10",
    "merge": null,
    "passages": 5
   },
   {
    "id": "F3",
    "branch": "feature/fsf-repair-f3-safetycase-1119",
-   "tip": "1ad3fe3cb7941be5a485d071784ed59a1517a4dd",
-   "base": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "tip": "cc0a3abe336faf8f34c9a959d86bf11ce7b41907",
+   "base": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "merge": null,
    "passages": 1
   },
   {
    "id": "F5",
    "branch": "feature/fsf-repair-f5-lowrisk-1119",
-   "tip": "d16497ac4126ecba0dd65a4bff4e563bd65f539a",
-   "base": "f5553bc894cfc0de73b98581a853bbe59cb5aab1",
-   "merge": "53de6068d728a11fb3d89dc3bc001a51ef8cbe8c",
+   "tip": "fe951cfcb7e854918cdff1e57facb5d479a585fe",
+   "base": "018586d5a5b884a5789d201c5d5f075f484bff10",
+   "merge": "8b3a7fca46852c1ffd9211d3570526f1fa8e2e32",
    "passages": 1
   },
   {
    "id": "F6",
    "branch": "feature/fsf-repair-f6-sl2plus-1119",
-   "tip": "127fc87d0413dca3354bc8d3cedbad400127849c",
-   "base": "f5553bc894cfc0de73b98581a853bbe59cb5aab1",
+   "tip": "7bc0e05051d415d001322577da1d8579b2675425",
+   "base": "018586d5a5b884a5789d201c5d5f075f484bff10",
    "merge": null,
    "passages": 4
   },
   {
    "id": "F7",
    "branch": "feature/fsf-repair-f7-govadequacy-1119",
-   "tip": "ed5e3852019e846ab011745bacbeba9a6e2b3ebe",
-   "base": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "tip": "ab25fe7b3833c2aeefe4a76e9e8efd2fbad3dffd",
+   "base": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "merge": null,
    "passages": 5
   },
@@ -64,23 +64,23 @@
    "id": "F8",
    "branch": "feature/fsf-repair-f8-disclosure-1119",
    "tip": "c5781618bc9668c22495d878fffce0d092d7eaa2",
-   "base": "d8758ce96837db7780caddb9f498e36fd7f511ba",
+   "base": "68ee0b40be52ad0565f7074818b8a0994db92f3e",
    "merge": null,
    "passages": 3
   },
   {
    "id": "F9",
    "branch": "feature/fsf-repair-f9-mcca-1119",
-   "tip": "236d3366e88e8b3836591b63be86cae522a2babc",
-   "base": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "tip": "7e271840656ca6ab2862ad99ad8fc5f0ff8df146",
+   "base": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "merge": null,
    "passages": 2
   },
   {
    "id": "R1",
    "branch": "feature/rsp-repair-r1-catastrophic-1119",
-   "tip": "f7a6e5f7545e5fb5b369c9ba445339bb32b5b634",
-   "base": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "tip": "6da437044b9c4efb86e94d8deedd5601384fbbd0",
+   "base": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "merge": null,
    "passages": 1
   }
@@ -351,7 +351,7 @@
  ],
  "trees": {
   "pin": {
-   "commit": "3d6b459df40163909537f000b23fbf61c3bc0d48",
+   "commit": "025e80377ae7d0292d7654ddf24e1727699369e9",
    "docs": [
     "asimov-extended",
     "asimov-laws",
@@ -507,13 +507,13 @@
      "blob": "f31e7e3156050faa52c29b78c0fcfd0e69258357"
     },
     "usecases/bluedot-grant/document.ve.md": {
-     "blob": "1a93f259b9b1cd735d05bf1332c479fe9bb2bb59"
+     "blob": "45c719dc7936fc642786b7ecb19e28b56a8d4737"
     },
     "usecases/bluedot-grant/natural-view.md": {
      "blob": "75f1fe887fd714fe241241ec237f65b38a09a382"
     },
     "usecases/bluedot-grant/semantic_readings.py": {
-     "blob": "7f3b069a1d1990ee3f252238af4c1a96227bdc69"
+     "blob": "a35fb8cd43f43b213940d97c98703b3c0a5c1fe9"
     },
     "usecases/bluedot-grant/source.md": {
      "blob": "fc0491b7364dd7d3eedb6a5120370603ae909a8c"
@@ -1103,7 +1103,7 @@
    }
   },
   "base-F1": {
-   "commit": "d8758ce96837db7780caddb9f498e36fd7f511ba",
+   "commit": "68ee0b40be52ad0565f7074818b8a0994db92f3e",
    "docs": [
     "safety-framework"
    ],
@@ -1112,7 +1112,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1121,7 +1121,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1192,7 +1192,7 @@
    }
   },
   "base-F2": {
-   "commit": "f5553bc894cfc0de73b98581a853bbe59cb5aab1",
+   "commit": "018586d5a5b884a5789d201c5d5f075f484bff10",
    "docs": [
     "safety-framework"
    ],
@@ -1201,7 +1201,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1210,7 +1210,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1281,7 +1281,7 @@
    }
   },
   "base-F3": {
-   "commit": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "commit": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "docs": [
     "safety-framework"
    ],
@@ -1290,7 +1290,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1299,7 +1299,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1370,7 +1370,7 @@
    }
   },
   "base-F5": {
-   "commit": "f5553bc894cfc0de73b98581a853bbe59cb5aab1",
+   "commit": "018586d5a5b884a5789d201c5d5f075f484bff10",
    "docs": [
     "safety-framework"
    ],
@@ -1379,7 +1379,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1388,7 +1388,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1459,7 +1459,7 @@
    }
   },
   "base-F6": {
-   "commit": "f5553bc894cfc0de73b98581a853bbe59cb5aab1",
+   "commit": "018586d5a5b884a5789d201c5d5f075f484bff10",
    "docs": [
     "safety-framework"
    ],
@@ -1468,7 +1468,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1477,7 +1477,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1548,7 +1548,7 @@
    }
   },
   "base-F7": {
-   "commit": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "commit": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "docs": [
     "safety-framework"
    ],
@@ -1557,7 +1557,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1566,7 +1566,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1637,7 +1637,7 @@
    }
   },
   "base-F8": {
-   "commit": "d8758ce96837db7780caddb9f498e36fd7f511ba",
+   "commit": "68ee0b40be52ad0565f7074818b8a0994db92f3e",
    "docs": [
     "safety-framework"
    ],
@@ -1646,7 +1646,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1655,7 +1655,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1726,7 +1726,7 @@
    }
   },
   "base-F9": {
-   "commit": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "commit": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "docs": [
     "safety-framework"
    ],
@@ -1735,7 +1735,7 @@
      "blob": "05c658399d13f22671a67779818deebc1816d31e"
     },
     "usecases/safety-framework/PLAN.md": {
-     "blob": "befb94bb12e45ce23d8657e9ba0cc04485384f83"
+     "blob": "f09e37c667c0ecb311f462a9b9ab2630e50e2efd"
     },
     "usecases/safety-framework/README.md": {
      "blob": "eb0f32cc7032823b2c5151691c32a9eaed6c79ec"
@@ -1744,7 +1744,7 @@
      "blob": "c28188d469693435970f85afa72a6905b9646730"
     },
     "usecases/safety-framework/build_document.py": {
-     "blob": "d6e904eb9e2d85c52b6148593ac82ec369027b15"
+     "blob": "c397ac0ce1d98a0869a5776846c196734a85298c"
     },
     "usecases/safety-framework/cases.json": {
      "blob": "ec95bbff21b1cd81270b4a4d1de021817096bd57"
@@ -1815,7 +1815,7 @@
    }
   },
   "base-R1": {
-   "commit": "0ce720e46b7f885bceece8766860732c20f9bbe4",
+   "commit": "b7b086074e25fee5de8a7b1966e4db1bb442f78d",
    "docs": [
     "anthropic-rsp"
    ],
@@ -1824,10 +1824,10 @@
      "blob": "97d94f548a8673d39a5d681241ba941942d14613"
     },
     "usecases/anthropic-rsp/PLAN.md": {
-     "blob": "66c658e0b88e7cf79d98631558ada13b0536cd71"
+     "blob": "cbb03359c1a6e7f0ac747fc722c5316936fc4728"
     },
     "usecases/anthropic-rsp/README.md": {
-     "blob": "b6a8ae992d5bfe1e7d4c8b31e1d5c0afd9c5f66d"
+     "blob": "9de8c47fd2f09d3a8dc0aa70dcb32d037bec6e57"
     },
     "usecases/anthropic-rsp/accounting.d1.txt": {
      "blob": "f755fc99d144173de12c027b8cf8dad4eaa504b8"
@@ -1836,7 +1836,7 @@
      "blob": "0bed9b4add8eb1966370a010bc2861a4c55b68a3"
     },
     "usecases/anthropic-rsp/build_document.py": {
-     "blob": "6abbc496102d30f3e6ad7e12e1b9ce05856c838d"
+     "blob": "0f433cd9c9a6413600688a6128a22b95cd99ea07"
     },
     "usecases/anthropic-rsp/cases.json": {
      "blob": "7866bd108ed2bbb97a73fc6111e02a10acd5e3c4"

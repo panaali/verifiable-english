@@ -33,7 +33,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 JOBS = "4"
-TOOL_COMMIT = "058fea806c0bb89a1f30b6255126567ce9fd97a4"  # the branch's merge base: main's trust_mutants.py
+TOOL_COMMIT = "af26e17759fa00fea1dde62983c68a23a5841904"  # the branch's merge base: main's trust_mutants.py
 KILLS = ("KILLED",)
 
 

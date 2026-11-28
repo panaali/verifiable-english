@@ -14,8 +14,8 @@ RECORD = EVIDENCE / "ab_route_cases_valid.txt"
 CASES = EVIDENCE / "route_cases_norm_defaults.jsonl"
 PK1_INVALID = ROOT / "docs/premise-packs/pk-1/evidence/ab_route_cases.txt"
 # pk-1's base (main before pk-1, the merge's first parent) and head (pk-1's merge on main).
-BASE = "3cc70f557e988c08cca45827495f79749a3f001c"
-HEAD = "cb033316a7cb0476e856065e4047efe411bbe43d"
+BASE = "419341bf0df9801176c88420d479f51de33fa835"
+HEAD = "8b91bd8765549b6ac9e269eb33c3e43f885e4f3f"
 # The 33 ["norm-defaults", case] lines of tests/data/route-cases.jsonl at BASE and HEAD (identical at both).
 CASES_SHA256 = "df47679e39b000328f0918aca414c8470b5000f67912c5ca6a6fbd3cb1a9d107"
 SUMMARY = re.compile(r"^(\d+) invocations, (\d+) run on both builds, \d+ skipped .*; (\d+) differences, (\d+) timed out$")

@@ -125,7 +125,7 @@ def test_branch_trust_allowance_counts_only_batch_12_changes():
     baseline = json.loads(subprocess.check_output(
         ["git", "show", f"{report.B12_HEAD_TREE}:docs/trust-baseline.json"], cwd=ROOT))
     main_baseline = json.loads(subprocess.check_output(
-        ["git", "show", "685cdd3bdaa8dfd5b8cf1a1588032854995d2b79:docs/trust-baseline.json"], cwd=ROOT))
+        ["git", "show", "cd2f20a177273dc0c8ca50061105625317cb9dd9:docs/trust-baseline.json"], cwd=ROOT))
     assert baseline["history"][-1]["rebaselined_from"] == trust_map.budget(main_baseline["totals"])
     parent, parent_problems, _ = trust_map.measure_rev(report.BASE_TREE)
     assert not parent_problems

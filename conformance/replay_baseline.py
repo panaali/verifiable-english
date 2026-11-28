@@ -11,8 +11,8 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = "6798e034c4aa7082dafacbb7b130879cd4eec4f6"
-BASELINE_TREE = "07aa3557e8df61fcf06f75e682fdef65467ffc8d"
+BASELINE = "75fb3a8e0f2d349af573aa2f2205af8960cd570c"
+BASELINE_TREE = "a56b0998949a16e1eca7dbbf1e6b1670087246f9"
 OUTPUT = ROOT / "conformance/v0-replay-baseline.json"
 
 

@@ -164,7 +164,7 @@ def runtime_sha256():
 
 def pinned_runtime_sha256():
     """Hash the frozen Stage 0 Python tree independently of the current adapters."""
-    revision = "f87ff6e2ab905c8fdcb4be6148ebc92196f7cb5a"  # frozen Stage 0 root tree
+    revision = "c10547d18c8b686d5d939c8648e4df52dc0d4efe"  # frozen Stage 0 root tree
     paths = subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", revision, "--", "ve"],
         cwd=ROOT, text=True).splitlines()

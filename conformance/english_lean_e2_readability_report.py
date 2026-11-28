@@ -25,7 +25,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/lean-first/e2/evidence"
 HEAD = EVIDENCE / "e2.6"
-BASE_COMMIT = "9aaf918d538a35e63d64a7c5abc86bbcfbb87472"
+BASE_COMMIT = "438e71f1dd8904a8889ab8e58a9ae2d2f4a3d451"
 QUOTED = re.compile(r"'([^']*)'")
 
 

@@ -2,14 +2,14 @@
   "batch": "RD-8",
   "branch": "readings-defaults/rd8",
   "base": "167eb8ff",
-  "base_tree": "a1124437421147a190700b11c58587c0ba0e3745",
+  "base_tree": "3c376ed174f4f3e5ec4c99fc9ea45d8a2b8401a9",
   "base_subject": "Merge readings-defaults/integrate (readings-defaults): approved by review; synced and verified",
   "commits": [
-    {"hash": "c3d86995", "tree": "91eca5fd1ab3b16597520f497237eb2bdb296993", "subject": "lean: senses requests read a document's fences and front-matter defaults (RD-8)"},
-    {"hash": "fd807ff9", "tree": "43ac71ae307a6546aa4b74a13bab06f0ed38375a", "subject": "manifest: pin the RD-8 senses runner and list its theorems"},
-    {"hash": "b87766c5", "tree": "4fef7633899ae9e0ac39baf4fa0a833e56f60c03", "subject": "document: senses documents read their English fences through Lean (RD-8)"},
-    {"hash": "787781a9", "tree": "cae5c6c68c034af72237917721e2891238d1ef03", "subject": "tests: RD-8 budget, deadline and identity checks for fence requests"},
-    {"hash": "d7f8055b", "tree": "0d70a811274d8c4cf238eace8224fe7e8ecc6ebc", "subject": "docs: RD-8 report, saved evidence and the test that checks one against the other"}
+    {"hash": "c3d86995", "tree": "e10d6356c50b2c42ca4f233ff08ce221e766643f", "subject": "lean: senses requests read a document's fences and front-matter defaults (RD-8)"},
+    {"hash": "fd807ff9", "tree": "2ff56407f0f20fa6ee705ba4440b5a2d3dd5c0da", "subject": "manifest: pin the RD-8 senses runner and list its theorems"},
+    {"hash": "b87766c5", "tree": "ce605ff71b1d55319108fe1b5608b27f1b814314", "subject": "document: senses documents read their English fences through Lean (RD-8)"},
+    {"hash": "787781a9", "tree": "f5fb96fd838a904d6a714c570bf0d1b18fccc035", "subject": "tests: RD-8 budget, deadline and identity checks for fence requests"},
+    {"hash": "d7f8055b", "tree": "6a6c0365b261bbbc2cd84715f690e1457ee3598b", "subject": "docs: RD-8 report, saved evidence and the test that checks one against the other"}
   ],
   "theorems": [
     "VE.Senses.readSents_ok",
@@ -64,16 +64,16 @@
     "tools_tests_passed": 51
   },
   "review_fix_commits": [
-    {"hash": "f687b55c", "tree": "d70a77d92889b78211bae9dc4cb59ed52f59c1a2", "subject": "senses: let Lean decide open fence admission and bind fence sentences"},
-    {"hash": "6656559f", "tree": "fa66034eb65f0b8706dd06ae85901102f3d1174e", "subject": "docs: RD-8 review fixes and final gate evidence"},
-    {"hash": "493cb831", "tree": "2705a554285e7749622605b2e8c28b4d24e44651", "subject": "build: refresh RD-8 generated tables and test inventory"},
-    {"hash": "837e2807", "tree": "8c2dd325f9437ea4da0396a5e02676adf5ad8cd7", "subject": "docs: RD-8 review fixes and final gate evidence"},
-    {"hash": "b0739788", "tree": "2c7b105f9c7a511547e344dd312b9d462b8304fd", "subject": "senses: a malformed reading-set unit or fence id is refused, never a TypeError"},
-    {"hash": "60914d2c", "tree": "da50b50d23d8154beb12383b6fbf578e197f9b9d", "subject": "senses: open-fence text counts the author's fences and fence-id refusals name their fault"},
-    {"hash": "4fe6ceb5", "tree": "c645f0595e62996045372305ec460076772162e3", "subject": "tests: the RD-8 report commit is looked up in HEAD's history only"}
+    {"hash": "f687b55c", "tree": "832c91cc80596877d35a9b9b405758bc9ae9079b", "subject": "senses: let Lean decide open fence admission and bind fence sentences"},
+    {"hash": "6656559f", "tree": "ce6f103217d8935b6c12e079116d28464ca4e3d4", "subject": "docs: RD-8 review fixes and final gate evidence"},
+    {"hash": "493cb831", "tree": "c7d9e79b9df0207a72a5708cb6a8e243099d44ea", "subject": "build: refresh RD-8 generated tables and test inventory"},
+    {"hash": "837e2807", "tree": "ccd5b45c17bb0fad9b0df6924584e8bd2bac7ef5", "subject": "docs: RD-8 review fixes and final gate evidence"},
+    {"hash": "b0739788", "tree": "5bdf388a17ff56f8d1e2f9fc81d3bf7744f2701f", "subject": "senses: a malformed reading-set unit or fence id is refused, never a TypeError"},
+    {"hash": "60914d2c", "tree": "ba7beeaa33e6475429f4e31f7b46367e130e01bd", "subject": "senses: open-fence text counts the author's fences and fence-id refusals name their fault"},
+    {"hash": "4fe6ceb5", "tree": "b834f6693c0326ae4d6fe3635925f0dd7aab6fa1", "subject": "tests: the RD-8 report commit is looked up in HEAD's history only"}
   ],
-  "report_commit": "69a8dbdaf1eb330ff09214955715351816d7d4d9",
-  "report_tree": "3ade2bc7934a3225bbe660cb6d3a7d9d51935448",
+  "report_commit": "2098dfe978f14949764257d849ffd5bdad478ab1",
+  "report_tree": "14c28977022237941b767e8f5f15f8a84fb275e3",
   "final_gate": {
     "target": "self",
     "checks": ["lake build", "python3 lean/audit.py", "full pytest"],

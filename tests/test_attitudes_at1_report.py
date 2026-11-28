@@ -16,18 +16,18 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = "docs/attitudes/at-1/REPORT.md"
 # Trees, not commits: the test runners hold an export of the history whose commits have other ids but the same trees.
 # Each tree is that of the commit the report names (the key of `TREES`).
-BASE = "69441147486fcf8b994d76b207a2e1c526a78ad3"  # a3454b6ba5, at-1's merge base with main
+BASE = "7b3c827b47f3a9bd04f9cd717d247fd29353f3b5"  # a3454b6ba5, at-1's merge base with main
 # 223ba4c085: the final Lean with its regenerated inventories (2d577d5fc4's Lean and side table; its declarations.txt
 # was stale).
-FINAL_LEAN = "ebb497326c8fdb38aab70669206b56fedc429115"
-REVIEWED = "b7baba91b31a93568b9e2e7bb2971cedfead7998"  # 36a5944147, the head of the final review, report included
+FINAL_LEAN = "f24a94ce36581c007b0daf560bb7ec29f86f5371"
+REVIEWED = "d4f029d5b4168ecc44a4ed5c03d712748e0543ac"  # 36a5944147, the head of the final review, report included
 TREES = {
     "a3454b6ba5": BASE,
-    "0de99986bf": "95cc3cdcbd123d707759c7634974297135dcf9c9",
-    "fc9c1eb496": "a4c7f488bced893dd4e6ee0e2907b624beb2c5a1",
-    "693048ded9": "9dc7d832ab431d2ccadf8c4c49c2e9f11718c7e0",
-    "8294a8da2e": "9d975d3fec743426323e358302588689f9248419",
-    "2d577d5fc4": "4165ae8a36e6e3a967707973cdc53d74f47f61c7",  # the final code
+    "0de99986bf": "f138f1be6d4fd1d87bf041831d9b7dbb79d5254b",
+    "fc9c1eb496": "053e6871e1b3a408988a4498c8a38d3a2998c868",
+    "693048ded9": "9c4fa4fe459903bbdbd92e6934007b82b23097c7",
+    "8294a8da2e": "50b9a88433ee6649a99844c85a919fa6edf38572",
+    "2d577d5fc4": "ae55e97425a18bd1a130acc9b923a501236ef4db",  # the final code
     "223ba4c085": FINAL_LEAN,
     "36a5944147": REVIEWED,
 }

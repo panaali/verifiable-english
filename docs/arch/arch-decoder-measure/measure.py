@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import trust_map  # noqa: E402
 
-PINNED = "f97dd2d0c03689334abab42b0a6b5a3211b890db"
+PINNED = "7de0827d91567f9441adee6236cda5982ed3a6ac"
 OUT = HERE / "MEASURE.json"
 EVIDENCE = HERE / "evidence"
 ROOT_DECL = "VE.CertificateWire.decodeClosureTrace"

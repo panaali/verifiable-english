@@ -86,7 +86,7 @@ def main() -> int:
     before, before_run = tests(EVIDENCE / "mac-before-durations.txt")
     after, after_run = tests(EVIDENCE / "mac-after-durations.txt")
     out = {"machine": "mac-runner (aarch64), mac-pytest.sh, 6 xdist workers, the longest-first scheduler",
-           "before": {"commit": "dae12d5ffd2622f584a164af3e5a2ee955e71f20", **before_run,
+           "before": {"commit": "6786c8bb3f0226e829d88e8a0e18deac22e8c9d0", **before_run,
                       "longest": group(before, "tests/")},
            "after": {**after_run, "longest": group(after, "tests/")},
            "groups": {name: {"before": group(before, key), "after": group(after, key)}

@@ -24,7 +24,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-TOOL_COMMIT = "7855620f3e06be59bd94730ef404689d3a18e558"  # the branch's merge base: main's trust_mutants.py
+TOOL_COMMIT = "07eebbbdd11d330df37cd6d9931fb78a6eedeeff"  # the branch's merge base: main's trust_mutants.py
 TOOLS = ("today", "proposed")
 JOBS = "4"
 

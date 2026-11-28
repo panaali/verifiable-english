@@ -10,7 +10,7 @@ from statistics import mean
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-# ve_experiments.llm.DEFAULT_SYSTEM, claude/harness f016ab082fd8ad919fab6fc7c6ace87b50cb9677.
+# ve_experiments.llm.DEFAULT_SYSTEM, claude/harness 1f2db1ae263f9421a182f832b700e4b7bf330431.
 # The renderers receive Item.visible() exactly as runner.build_prompts does.
 DEFAULT_SYSTEM = "You are a careful reviewer. Follow the instructions in the user message exactly."
 MODEL_IDS = (
@@ -198,7 +198,7 @@ def export_bundle(out, rows, labels, *, prereg, sources, split, experiment, sele
                 "cells": sorted({r["cell"] for r in labels}), "instructions": sorted({r["instruction"] for r in labels}),
                 "max_new_tokens": rows[0]["max_new_tokens"], "model_calls": 0,
                 "head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                "harness_system_source": "claude/harness:f016ab082fd8ad919fab6fc7c6ace87b50cb9677:ve_experiments/llm.py",
+                "harness_system_source": "claude/harness:1f2db1ae263f9421a182f832b700e4b7bf330431:ve_experiments/llm.py",
                 "sources_sha256": {str(Path(p).relative_to(ROOT)): sha(p) for p in [prereg, *sources]},
                 "files_sha256": {str(p.relative_to(out)): sha(p) for p in sorted(out.rglob('*')) if p.is_file()},
                 "upload_directory": "gpu", "labels_upload": False, "context_fit": lengths["context_fit"]}

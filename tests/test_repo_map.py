@@ -314,7 +314,7 @@ def test_a_map_from_before_the_relay_changed_gives_the_static_answer(built, cach
     # that only imported the file valid.
     # Resolve the commit with this tree in HEAD's history before asking for its parent: `--all` also lists other
     # lineages' copies of the commit (the GitHub export's), and which one came first was a tie in log order.
-    last_tree = "f7a4922cef63100f62b77313705fda7d6d1b575e"
+    last_tree = "2b3ca3c1aac6ddc3f57fafe649ba2313c1eabf37"
     history = subprocess.run(["git", "log", "HEAD", "--format=%H", "--", relay], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout.splitlines()
     last = next(commit for commit in history if subprocess.run(

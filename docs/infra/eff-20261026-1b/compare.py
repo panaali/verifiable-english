@@ -12,7 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 SAVED = HERE.parent / "eff-20261026-1" / "cost"
-HEAD, BASE = "b8f32f8f4f2f8cd76dee9774e5e786b44364fe95", "7855620f3e06be59bd94730ef404689d3a18e558"
+HEAD, BASE = "149d7fa7ecb9d3e71df63650aaa5af73b3c002ad", "07eebbbdd11d330df37cd6d9931fb78a6eedeeff"
 RUNS = {"default": (["trusted"], 80), "all": (["all"], 114)}  # --classes as recorded, mutants
 KEY = ("id", "file", "line", "definition", "operator", "before", "after", "raw_status")
 
